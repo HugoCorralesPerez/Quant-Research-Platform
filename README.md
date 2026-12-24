@@ -9,9 +9,11 @@ report that anyone can reproduce.
 
 It was built around one question: *how do I know that this result is not an accident?*
 
-[![Tour of the application](docs/assets/demo.gif)](docs/assets/demo.mp4)
+![Tour of the application](docs/assets/demo.gif)
 
-[Watch the whole tour](docs/assets/demo.mp4) (a minute and a half, with captions and no sound).
+The whole tour, a minute and a half with captions and no sound (also in [`docs/assets/demo.mp4`](docs/assets/demo.mp4)):
+
+https://github.com/user-attachments/assets/c412e8de-8456-4b01-838a-b8a5826b3509
 
 > For research and education only. It does not connect to brokers, does not send orders and does not give
 > investment advice.
