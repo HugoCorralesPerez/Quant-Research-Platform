@@ -51,7 +51,8 @@ third recalculates its main figures without the engine. `tests/test_demo.py` fai
 numbers changes.
 
 `uv run python scripts/build_example.py` regenerates `examples/eurusd_study` and the charts, and
-`uv run python scripts/screenshots.py` regenerates the screenshots.
+`uv run python scripts/screenshots.py` regenerates the screenshots, and
+`uv run --with playwright python scripts/record_video.py` the video.
 
 ## Deciding before looking
 

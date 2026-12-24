@@ -35,6 +35,9 @@ dependencies = [
   "xlrd>=2.0.1",
 ]
 
+[project.urls]
+Repository = "https://github.com/HugoCorralesPerez/Quant-Research-Platform"
+
 [project.scripts]
 qrp = "qrp.cli:main"
 

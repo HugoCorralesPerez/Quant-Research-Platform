@@ -32,7 +32,9 @@ def install(
         if request.method not in SAFE:
             origin = request.headers.get("origin")
             site = request.headers.get("sec-fetch-site")
-            if (origin is not None and origin not in origins) or site == "cross-site":
+            # The page's own address, whatever port the server uses. The host was checked above.
+            own = f"{request.url.scheme}://{request.headers.get('host')}"
+            if (origin is not None and origin not in {own, *origins}) or site == "cross-site":
                 return JSONResponse(
                     {"detail": "requests from other sites are not allowed"}, status_code=403
                 )

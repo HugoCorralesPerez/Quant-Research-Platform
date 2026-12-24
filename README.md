@@ -1,12 +1,17 @@
 ![Quant Research Platform](docs/assets/logo.svg)
 
+[![CI](https://github.com/HugoCorralesPerez/Quant-Research-Platform/actions/workflows/ci.yml/badge.svg)](https://github.com/HugoCorralesPerez/Quant-Research-Platform/actions/workflows/ci.yml)
+[![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE)
+
 A quantitative research laboratory that runs on your own computer. It takes an idea from raw prices to a
 documented conclusion: data quality, strategy, backtest, out-of-sample validation, portfolio, risk and a
 report that anyone can reproduce.
 
 It was built around one question: *how do I know that this result is not an accident?*
 
-![Overview](docs/assets/screenshots/overview.png)
+[![Tour of the application](docs/assets/demo.gif)](docs/assets/demo.mp4)
+
+[Watch the whole tour](docs/assets/demo.mp4) (a minute and a half, with captions and no sound).
 
 > For research and education only. It does not connect to brokers, does not send orders and does not give
 > investment advice.
@@ -46,12 +51,17 @@ years of real data. The equity curve looks better than the benchmark, and the co
 ## 3. Screenshots
 
 All of them show the application running on the real data included in the repository. They are produced by
-[`scripts/screenshots.py`](scripts/screenshots.py).
+[`scripts/screenshots.py`](scripts/screenshots.py), and the video by [`scripts/record_video.py`](scripts/record_video.py).
+
+![Overview](docs/assets/screenshots/overview.png)
 
 | | |
 | --- | --- |
+| ![Market data](docs/assets/screenshots/market-data.png) Prices with their source, licence and quality | ![Research](docs/assets/screenshots/research.png) A study: hypothesis, criteria and conclusion |
+| ![Strategy lab](docs/assets/screenshots/strategy-lab.png) Strategies: ready to use, with rules or in Python | ![Out-of-sample](docs/assets/screenshots/out-of-sample.png) Parameters chosen before 2016, tested afterwards |
 | ![Backtest](docs/assets/screenshots/backtest.png) Backtest of the declared parameters | ![Walk-forward](docs/assets/screenshots/walk-forward.png) Walk-forward: hollow bars choose, solid bars judge |
 | ![Stress tests](docs/assets/screenshots/robustness.png) Costs, delays, noise and random timing | ![Risk](docs/assets/screenshots/risk.png) Risk Center with limits |
+| ![Portfolio](docs/assets/screenshots/portfolio.png) Four allocation methods, simulated with costs | ![Experiments](docs/assets/screenshots/experiments.png) Every saved result, ready to compare or repeat |
 | ![Monte Carlo](docs/assets/screenshots/monte-carlo.png) Monte Carlo with four methods | ![Machine learning](docs/assets/screenshots/machine-learning.png) A model that is worse than its reference, and says so |
 
 ## 4. Architecture
@@ -78,7 +88,15 @@ library, because they are the part that has to be understood and reviewed.
 ## 6. Installation
 
 Requirements: [uv](https://docs.astral.sh/uv/) and Node.js 22 or later, on macOS or Linux (Linux has not
-been tested yet). From the project folder:
+been tested yet).
+
+```bash
+git clone https://github.com/HugoCorralesPerez/Quant-Research-Platform.git
+```
+
+```bash
+cd Quant-Research-Platform
+```
 
 ```bash
 uv sync

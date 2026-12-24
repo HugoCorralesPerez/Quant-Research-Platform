@@ -1,6 +1,6 @@
 # Project status
 
-Last updated: 24 December 2026. Version 0.1.0, not published.
+Last updated: 24 December 2026. Version 0.1.0.
 
 ## Acceptance criteria
 
@@ -47,9 +47,7 @@ Last updated: 24 December 2026. Version 0.1.0, not published.
 
 ## Next steps
 
-1. Publish the repository, if its owner decides to, and check the workflow.
-2. The items in the [roadmap](README.md#18-roadmap), starting with the interest-rate differential.
-3. Record the demo video with the script in [docs/DEMO.md](docs/DEMO.md).
+1. The items in the [roadmap](README.md#18-roadmap), starting with the interest-rate differential.
 
 ## Continuing the work
 

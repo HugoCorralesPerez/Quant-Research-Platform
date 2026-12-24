@@ -107,6 +107,18 @@ class TestProtection:
             == 201
         )
 
+    def test_the_page_can_post_from_any_port_it_is_served_on(self, client: TestClient) -> None:
+        def post(origin: str, host: str) -> int:
+            headers = {"Origin": origin, "Host": host}
+            return client.post(
+                "/api/investigations", json={"title": "x"}, headers=headers
+            ).status_code
+
+        assert post("http://127.0.0.1:9123", "127.0.0.1:9123") == 201
+        assert post("http://localhost:9123", "localhost:9123") == 201
+        assert post("http://localhost:3000", "localhost:9123") == 403
+        assert post("http://attacker.example:9123", "attacker.example:9123") == 400
+
     def test_unknown_host_names_are_rejected(self, client: TestClient) -> None:
         assert client.get("/api/system", headers={"Host": "attacker.example"}).status_code == 400
 

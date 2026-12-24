@@ -17,7 +17,9 @@ import sys
 import tempfile
 import time
 import urllib.request
+from collections.abc import Iterator
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import contextmanager
 from pathlib import Path
 from typing import Any
 
@@ -130,10 +132,11 @@ def photograph(name: str, page: str) -> str:
     return name
 
 
-def main() -> int:
+@contextmanager
+def running_application() -> Iterator[dict[str, str]]:
+    """Serve an empty installation with the demo loaded. Yields the page of every picture."""
     if not CHROME:
         raise SystemExit("Chrome was not found; set CHROME to its path")
-    OUT.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="qrp-shots-") as tmp:
         pages = prepare(Services(Settings(data_dir=Path(tmp))))
         env = {**os.environ, "QRP_DATA_DIR": tmp, "QRP_PORT": str(PORT)}
@@ -145,12 +148,17 @@ def main() -> int:
         )
         try:
             wait_until_ready()
-            with ThreadPoolExecutor(3) as pool:
-                for name in pool.map(photograph, pages, pages.values()):
-                    print(name)
+            yield pages
         finally:
             server.terminate()
             server.wait(timeout=10)
+
+
+def main() -> int:
+    OUT.mkdir(parents=True, exist_ok=True)
+    with running_application() as pages, ThreadPoolExecutor(3) as pool:
+        for name in pool.map(photograph, pages, pages.values()):
+            print(name)
     return 0
 
 

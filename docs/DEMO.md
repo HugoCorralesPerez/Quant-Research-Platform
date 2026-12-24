@@ -95,7 +95,18 @@ costs and equity in plain Python, following the written methodology and not the 
 return, CAGR, Sharpe ratio and maximum drawdown agree to more than ten decimals. The published figures are
 fixed in `tests/test_demo.py`.
 
-## Recording a demo (3 minutes)
+## Video
+
+[`docs/assets/demo.mp4`](assets/demo.mp4) is a tour of the running application with this study.
+[`scripts/record_video.py`](../scripts/record_video.py) records it. The script moves the mouse and adds the
+pointer and the captions; the rest is the application, and the figures in the captions are read from the
+saved experiments. To record it again, with Google Chrome and ffmpeg installed:
+
+```bash
+uv run --with playwright python scripts/record_video.py
+```
+
+### Presenting it live (3 minutes)
 
 Preparation: `uv run qrp seed`, `uv run qrp demo` and `uv run qrp serve`, a window of 1440 × 900, and the
 Overview page.

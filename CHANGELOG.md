@@ -5,7 +5,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
-First version, 0.1.0. It has not been published yet.
+First version, 0.1.0.
 
 ### Added
 
@@ -18,6 +18,11 @@ First version, 0.1.0. It has not been published yet.
 - Portfolio optimisation, risk analysis, Monte Carlo simulation and machine learning laboratory.
 - Experiments that can be compared and reproduced, and reports in HTML, PDF, Excel and JSON.
 - EUR/USD study with real data, included as an example.
+- Video of the application and the script that records it.
+
+### Fixed
+
+- The interface could not save or run anything when the server used a port other than 8000.
 
 ### Changed during development
 
