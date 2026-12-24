@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field, replace
-from typing import Any
+from typing import Any, cast
 
 import numpy as np
 import pandas as pd
@@ -74,11 +74,9 @@ def load_market(catalog: Catalog, config: BacktestConfig) -> MarketData:
             bars = bars.adjusted()
         report = assess(bars.slice(config.start, config.end))
         blocking = [f"{i.code}: {i.message}" for i in report.blocking]
-        blocking += [
-            f"{i['code']}: {i['message']}"
-            for i in bars.meta.get("import_issues", [])
-            if i["severity"] == "critical"
-        ]  # type: ignore[attr-defined]
+        for issue in cast("list[dict[str, Any]]", bars.meta.get("import_issues", [])):
+            if issue["severity"] == "critical":
+                blocking.append(f"{issue['code']}: {issue['message']}")
         if blocking:
             text = f"{bars.symbol} fails the quality gate. " + "; ".join(blocking)
             if not config.allow_failed_quality:

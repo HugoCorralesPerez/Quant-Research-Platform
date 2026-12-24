@@ -84,7 +84,7 @@ def parse_timestamps(
             raise DataError("the date column is empty")
         top = float(finite.abs().max())
         unit = "s" if top < 1e11 else "ms" if top < 1e14 else "us" if top < 1e17 else "ns"
-        return pd.to_datetime(values, unit=unit, errors="coerce", utc=True)
+        return pd.to_datetime(values, unit=unit, errors="coerce", utc=True)  # type: ignore[call-overload]
     else:
         text = values.astype("string").str.strip()
         if date_format:
@@ -103,7 +103,7 @@ def parse_timestamps(
                         "dates like 03/04/2020 are ambiguous in this file; "
                         "pass an explicit date format such as %d/%m/%Y"
                     )
-                parsed = pd.to_datetime(  # type: ignore[call-overload]
+                parsed = pd.to_datetime(
                     text, dayfirst=day_first, format="mixed", errors="coerce", utc=False
                 )
             else:

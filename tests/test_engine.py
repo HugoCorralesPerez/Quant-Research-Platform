@@ -470,6 +470,22 @@ def test_the_past_does_not_depend_on_the_future(execution: Execution) -> None:
         np.testing.assert_array_equal(part.equity, full.equity[:cut])
 
 
+def test_long_only_portfolio_never_borrows() -> None:
+    """Unrounded: weights that add up to 1 are funded after costs, on every rebalance."""
+    rng = np.random.default_rng(5)
+    group = [random_bars(400, seed=i, vol=0.03, symbol=str(i)) for i in range(4)]
+    targets = np.full((400, 4), np.nan)
+    targets[::7] = rng.dirichlet(np.ones(4), size=len(targets[::7]))
+    res = run(
+        group,
+        targets,
+        costs=Costs(commission_bps=10, slippage_bps=10),
+        sizing=Sizing(rebalance_every=1),
+    )
+    assert res.cash.min() > -1e-8
+    assert res.gross_exposure.max() <= 1 + 1e-12
+
+
 def test_start_position_ignores_earlier_bars() -> None:
     bars = random_bars(100)
     res = run(bars, np.ones(100), start=40)
