@@ -47,7 +47,9 @@ def make_bars(
     )
 
 
-def random_bars(n: int = 400, seed: int = 0, vol: float = 0.015, symbol: str = "RND") -> Bars:
+def random_bars(
+    n: int = 400, seed: int = 0, vol: float = 0.015, symbol: str = "RND", start: str = "2020-01-01"
+) -> Bars:
     """Random OHLCV with gaps between close and next open, and consistent highs and lows."""
     rng = np.random.default_rng(seed)
     gap = rng.normal(0, vol / 3, n)
@@ -57,7 +59,7 @@ def random_bars(n: int = 400, seed: int = 0, vol: float = 0.015, symbol: str = "
     high = np.maximum(open_, close) * np.exp(np.abs(rng.normal(0, vol / 2, n)))
     low = np.minimum(open_, close) * np.exp(-np.abs(rng.normal(0, vol / 2, n)))
     volume = rng.lognormal(10, 0.4, n).round()
-    return make_bars(close, open_, high, low, volume, symbol=symbol)
+    return make_bars(close, open_, high, low, volume, symbol=symbol, start=start)
 
 
 @pytest.fixture
