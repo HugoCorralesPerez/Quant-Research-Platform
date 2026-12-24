@@ -127,7 +127,9 @@ class Report(Base):
 
     id: Mapped[int] = mapped_column(primary_key=True)
     title: Mapped[str] = mapped_column(String(200))
-    experiment_id: Mapped[int | None] = mapped_column(ForeignKey("experiments.id"))
+    investigation_id: Mapped[int | None] = mapped_column(ForeignKey("investigations.id"))
+    experiment_ids: Mapped[list[Any]] = mapped_column(default=list)
+    summary: Mapped[str] = mapped_column(Text, default="")
     files: Mapped[dict[str, Any]]  # format -> file name inside reports_dir
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
 

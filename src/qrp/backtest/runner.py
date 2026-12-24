@@ -23,7 +23,12 @@ from qrp.core.types import AssetClass, Bars, PriceBasis, to_utc
 from qrp.data.catalog import Catalog
 from qrp.data.quality import QualityReport, assess
 from qrp.data.resample import resample
-from qrp.strategies.registry import StrategyRef, generate_targets, strategy_warmup
+from qrp.strategies.registry import (
+    StrategyRef,
+    generate_targets,
+    strategy_overlays,
+    strategy_warmup,
+)
 
 
 @dataclass
@@ -392,6 +397,7 @@ def result_payload(res: BacktestResult) -> dict[str, Any]:
                 rolling_sharpe(res.benchmark_returns, window, res.ppy, res.config.risk_free_rate), 4
             ),
         },
+        "prices": price_series(res),
         "rolling_window": window,
         "returns_histogram": histogram(res.returns),
         "calendar": calendar_returns(e.index, e.equity),
@@ -433,6 +439,24 @@ def result_payload(res: BacktestResult) -> dict[str, Any]:
         ],
     }
     return payload
+
+
+def price_series(res: BacktestResult, limit: int = 6) -> list[dict[str, Any]]:
+    """Closing prices and strategy lines on the bars of the backtest, for the signal chart."""
+    out = []
+    for bars in res.market.bars[: min(len(res.config.datasets), limit)]:
+        lines = strategy_overlays(res.config.strategy, bars)
+        out.append(
+            {
+                "symbol": bars.symbol,
+                "close": _clean(bars.close.reindex(res.engine.index).to_numpy(), 6),
+                "overlays": [
+                    {"name": k, "values": _clean(v.reindex(res.engine.index).to_numpy(), 6)}
+                    for k, v in lines.items()
+                ],
+            }
+        )
+    return out
 
 
 def build_index(res: BacktestResult) -> pd.DatetimeIndex:

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src data:; img-src data: blob:">
+<title>{{ doc.title }}</title>
+<style>{{ fonts | safe }}{{ style | safe }}</style>
+</head>
+<body>
+<div class="banner">{{ disclaimer }}</div>
+<div class="layout">
+<nav aria-label="Contents">
+  <ol>
+  {% for s in doc.sections %}<li><a href="#s{{ loop.index }}">{{ s.title }}</a></li>
+  {% endfor %}
+  </ol>
+</nav>
+<main>
+<header>
+  <p class="assets">{{ doc.subtitle }}{% if doc.synthetic %} <span class="synthetic">Synthetic data</span>{% endif %}</p>
+  <h1>{{ doc.title }}</h1>
+  <p class="date">Quant Research Platform, {{ doc.created_at[:16] | replace("T", " ") }} UTC</p>
+</header>
+{% for s in doc.sections %}
+<section id="s{{ loop.index }}">
+  <h2>{{ s.title }}</h2>
+  {% for b in s.blocks %}
+  {% if b is block("Text") %}<p>{{ b.text }}</p>
+  {% elif b is block("Note") %}<p class="note {{ b.tone }}">{{ b.text }}</p>
+  {% elif b is block("Bullets") %}<ul>{% for i in b["items"] %}<li>{{ i }}</li>{% endfor %}</ul>
+  {% elif b is block("Figures") %}
+  <dl class="figures">{% for label, value, context in b["items"] %}<div><dt>{{ label }}</dt><dd>{{ value }}</dd><dd class="context">{{ context }}</dd></div>{% endfor %}</dl>
+  {% elif b is block("Table") %}
+  <figure class="table"><figcaption>{{ b.title }}</figcaption>
+  <div class="scroll"><table><thead><tr>{% for c in b.columns %}<th scope="col">{{ c }}</th>{% endfor %}</tr></thead>
+  <tbody>{% for r in b.rows %}<tr>{% for c in r %}<td>{{ c }}</td>{% endfor %}</tr>{% endfor %}</tbody></table></div>
+  {% if b.note %}<p class="caption">{{ b.note }}</p>{% endif %}</figure>
+  {% elif b is block("Chart") %}
+  <figure class="chart"><figcaption>{{ b.title }}</figcaption>
+  <div class="plot" data-chart="{{ b.id }}" style="height:{{ b.height }}px" role="img" aria-label="{{ b.title }}"></div>
+  {% if b.note %}<p class="caption">{{ b.note }}</p>{% endif %}
+  <button type="button" class="data" data-for="{{ b.id }}">Download data (CSV)</button></figure>
+  {% endif %}
+  {% endfor %}
+</section>
+{% endfor %}
+<footer>
+  <p>{% for k, v in doc.provenance %}{{ k }} {{ v }}{% if not loop.last %}, {% endif %}{% endfor %}</p>
+  <p>{{ disclaimer }}</p>
+</footer>
+</main>
+</div>
+<script type="application/json" id="charts">{{ charts | safe }}</script>
+<script>{{ echarts | safe }}</script>
+<script>{{ script | safe }}</script>
+</body>
+</html>

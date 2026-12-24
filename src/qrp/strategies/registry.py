@@ -10,7 +10,7 @@ from pydantic import BaseModel, Field, model_validator
 
 from qrp.core.errors import ConfigError
 from qrp.core.types import Bars
-from qrp.indicators.registry import resolve_params
+from qrp.indicators.registry import INDICATORS, compute, resolve_params
 from qrp.strategies.library import STRATEGIES
 from qrp.strategies.rules import RuleStrategy
 
@@ -62,6 +62,33 @@ def strategy_warmup(ref: StrategyRef) -> int:
         assert ref.rules is not None
         return ref.rules.with_params(ref.params).warmup()
     return int(ref.params.get("warmup", 0))
+
+
+# Outputs of overlay indicators that are not prices.
+_OFF_PRICE_SCALE = {"percent_b", "bandwidth"}
+
+
+def strategy_overlays(ref: StrategyRef, bars: Bars) -> dict[str, pd.Series]:
+    """Lines worth drawing over the price: the averages, bands or channels behind the signals."""
+    out: dict[str, pd.Series] = {}
+    if ref.kind == "library":
+        p = library_params(ref)
+        if ref.id == "ma_crossover":
+            kind = "ema" if p["use_ema"] else "sma"
+            for name in ("fast", "slow"):
+                line = compute(bars, kind, {"n": p[name]}).iloc[:, 0]
+                out[f"{kind.upper()} {p[name]}"] = line
+        elif ref.id == "bollinger_reversion":
+            bands = compute(bars, "bollinger", {"n": p["n"], "k": p["k"]})
+            out = {f"{c.capitalize()} band": bands[c] for c in ("upper", "middle", "lower")}
+    elif ref.kind == "rules":
+        assert ref.rules is not None
+        for item in ref.rules.with_params(ref.params).indicators:
+            if INDICATORS[item.type].overlay:
+                frame = compute(bars, item.type, item.params)
+                for c in [c for c in frame if c not in _OFF_PRICE_SCALE]:
+                    out[item.id if frame.shape[1] == 1 else f"{item.id}.{c}"] = frame[c]
+    return out
 
 
 def generate_targets(ref: StrategyRef, bars: Bars) -> pd.Series:
