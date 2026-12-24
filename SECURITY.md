@@ -20,11 +20,18 @@ to repeat it. Only the latest version receives corrections.
 ## What it does not protect against
 
 - **Malicious Python code.** The isolation prevents accidents. It is not a barrier against someone who wants
-  to break it. There is no memory limit, and on Linux
-  the operating system does not block the network. Do not paste strategies or notebooks from people you do not
-  trust.
+  to break it. There is no memory limit, and on Linux the operating system does not block the network. Do not
+  paste strategies or notebooks from people you do not trust.
 - **Other users of the same computer.** There are no accounts, and data is not encrypted.
 - **Exposure to the internet.** Do not do it. There is no authentication.
+
+## Known vulnerabilities in dependencies
+
+| Identifier | Package | Why it is accepted for now |
+| --- | --- | --- |
+| [CVE-2026-137940](https://github.com/advisories/GHSA-rr9w-vmjp-9cg9) | Pillow 13.0.0, through Matplotlib | A crafted TIFF image can crash a program that divides images with `ImageMath`. The platform does not open images or use that function. There is no corrected version on 24 December 2026 |
+
+The workflow checks every other dependency and fails if a new vulnerability appears.
 
 The application does not use credentials, does not send telemetry and only connects to a data source when the
 user asks for a download.

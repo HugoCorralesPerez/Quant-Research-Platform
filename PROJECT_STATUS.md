@@ -24,13 +24,14 @@ Last updated: 24 December 2026. Version 0.1.0.
 | 16 | The complete demo works | Met | `tests/test_demo.py` runs it from an empty folder |
 | 17 | The main tests pass | Met | More than 450 Python tests and 30 interface tests |
 | 18 | The documentation is reproducible | Met | Commands run in a clean copy; tests check links, formulas and published figures |
-| 19 | GitHub Actions works | **Not verified** | Its commands pass in a clean copy on macOS with Python 3.12. The workflow has never run on GitHub because the repository has not been published |
+| 19 | GitHub Actions works | Met | The [workflow](https://github.com/HugoCorralesPerez/Quant-Research-Platform/actions/workflows/ci.yml) runs the checks on Linux with Python 3.12 and 3.13, and on macOS with 3.13 |
 | 20 | Limitations are documented | Met | README, and a section in each document |
 
 ## Not verified
 
-- **Linux.** Everything was developed and tested on macOS with Apple silicon. The workflow will be the first run
-  on Linux. Small differences in the last decimals of optimisers and tree models are possible there.
+- **Linux with the interface open.** The tests pass on Ubuntu, and the application has been used only on macOS with
+  Apple silicon.
+- **Windows.** Custom Python does not run there, and nothing else has been tested.
 - **Bitstamp in the long term.** The connector downloaded daily and hourly BTC/USD bars on 24 December 2026. There is
   no automated test against the service, which can change without notice.
 - **Browsers** other than those based on Chromium.

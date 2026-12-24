@@ -87,8 +87,7 @@ library, because they are the part that has to be understood and reviewed.
 
 ## 6. Installation
 
-Requirements: [uv](https://docs.astral.sh/uv/) and Node.js 22 or later, on macOS or Linux (Linux has not
-been tested yet).
+Requirements: [uv](https://docs.astral.sh/uv/) and Node.js 22 or later, on macOS or Linux.
 
 ```bash
 git clone https://github.com/HugoCorralesPerez/Quant-Research-Platform.git
