@@ -9,6 +9,7 @@ import pytest
 
 from qrp.analytics.metrics import DEFINITIONS
 from qrp.config import REPO_ROOT, Settings
+from qrp.reporting.document import num, p_value, pct
 
 PAGES = sorted(
     [
@@ -50,3 +51,9 @@ def test_published_figures_match_the_record() -> None:
             assert any(f[:-1] in text or f in text for f in figures), c
     shipped = json.loads((REPO_ROOT / "examples/eurusd_study/study.json").read_text())
     assert shipped == json.loads((REPO_ROOT / "examples/ma_crossover_eurusd.json").read_text())
+
+
+def test_number_formats_of_the_reports() -> None:
+    assert (num(-0.0), num(-0.001), num(-1234.5), num(None)) == ("0.00", "0.00", "−1,234.50", "—")
+    assert (pct(-0.00001), pct(-0.1), pct(0.05, sign=True)) == ("0.00 %", "−10.00 %", "+5.00 %")
+    assert (p_value(0.0), p_value(0.0123)) == ("< 0.001", "0.012")

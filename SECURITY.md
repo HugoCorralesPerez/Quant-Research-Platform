@@ -20,7 +20,9 @@ to repeat it. Only the latest version receives corrections.
 ## What it does not protect against
 
 - **Malicious Python code.** The isolation prevents accidents. It is not a barrier against someone who wants
-  to break it. Do not paste strategies or notebooks from people you do not trust.
+  to break it. There is no memory limit, and on Linux
+  the operating system does not block the network. Do not paste strategies or notebooks from people you do not
+  trust.
 - **Other users of the same computer.** There are no accounts, and data is not encrypted.
 - **Exposure to the internet.** Do not do it. There is no authentication.
 

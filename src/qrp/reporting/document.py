@@ -107,14 +107,19 @@ class Document:
 # -- number formats ----------------------------------------------------------------------------------
 
 
+def _minus(text: str) -> str:
+    """Real minus sign, and no sign on values that round to zero."""
+    return text.replace("-", "" if not text.strip("-0.,% ") else "−")
+
+
 def pct(value: float | None, digits: int = 2, *, sign: bool = False) -> str:
     if value is None:
         return "—"
-    return f"{value * 100:{'+' if sign else ''},.{digits}f} %".replace("-", "−")
+    return _minus(f"{value * 100:{'+' if sign else ''},.{digits}f} %")
 
 
 def num(value: float | None, digits: int = 2) -> str:
-    return "—" if value is None else f"{value:,.{digits}f}".replace("-", "−")
+    return "—" if value is None else _minus(f"{value:,.{digits}f}")
 
 
 def p_value(value: float | None) -> str:

@@ -702,9 +702,9 @@ function PythonEditor({ value, onChange }: { value: StrategyRef; onChange: (s: S
           }}
         />
         <p className="muted">
-          Only numpy, pandas and safe built-ins are available. The code runs in a separate process with time
-          and memory limits and without network. Isolation reduces risk but is not perfect, so do not run code
-          you do not trust.
+          It can import NumPy, pandas, SciPy, statsmodels and a few standard modules. The code runs in a
+          separate process with a time limit; on macOS the system also blocks its network access. There is no
+          memory limit. Isolation prevents accidents, not attacks, so do not run code you do not trust.
         </p>
       </div>
     </Panel>

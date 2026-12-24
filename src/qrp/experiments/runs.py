@@ -247,7 +247,7 @@ def canonical(value: Any, digits: int = 9) -> Any:
     if isinstance(value, list | tuple):
         return [canonical(v, digits) for v in value]
     if isinstance(value, float | np.floating):
-        return None if not np.isfinite(value) else float(f"{float(value):.{digits}g}")
+        return None if not np.isfinite(value) else float(f"{float(value):.{digits}g}") + 0.0
     if isinstance(value, np.integer):
         return int(value)
     return value
