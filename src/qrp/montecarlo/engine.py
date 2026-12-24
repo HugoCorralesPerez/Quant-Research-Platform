@@ -34,7 +34,7 @@ DESCRIPTIONS: dict[str, dict[str, str]] = {
     },
     "parametric": {
         "name": "Parametric",
-        "how": "Draws from a normal or Student-t distribution fitted to past returns.",
+        "how": "Draws from a normal or Student-t distribution with the mean and volatility of past returns. The Student-t also matches their kurtosis.",
         "assumes": "Returns are independent and follow the chosen distribution, which has no skewness.",
     },
     "historical": {
@@ -68,12 +68,16 @@ class MonteCarloConfig(BaseModel):
 
 
 def fit_student_t(r: np.ndarray) -> tuple[float, float, float]:
-    """Degrees of freedom, location and scale by maximum likelihood, keeping a finite variance."""
-    df, loc, scale = stats.t.fit(r)
-    if df <= 2.1:  # the variance is infinite at df <= 2 and simulations would be dominated by it
-        df = 2.1
-        loc, scale = stats.t.fit(r, fdf=df)[1:]
-    return float(min(df, 200.0)), float(loc), float(scale)
+    """Degrees of freedom, location and scale with the mean, variance and kurtosis of the data.
+
+    Matching moments keeps the simulated volatility equal to the historical one. Maximum likelihood
+    does not: the bars without a position put a spike at zero, and the fit answers with extreme
+    tails that can double the volatility.
+    """
+    mean, sd = float(r.mean()), float(r.std(ddof=1))
+    excess = float(stats.kurtosis(r, bias=False)) if sd > 0 else 0.0
+    df = min(4 + 6 / excess, 200.0) if excess > 0 else 200.0
+    return df, mean, sd * float(np.sqrt((df - 2) / df))
 
 
 def draw(

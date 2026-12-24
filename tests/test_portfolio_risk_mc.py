@@ -356,11 +356,25 @@ class TestMonteCarlo:
         assert all(p.tobytes() in text for p in paths)
 
     def test_student_t_recovers_its_parameters(self) -> None:
-        sample = 0.001 + 0.01 * np.random.default_rng(4).standard_t(5, 20_000)
+        sample = 0.001 + 0.01 * np.random.default_rng(4).standard_t(10, 200_000)
         df, loc, scale = fit_student_t(sample)
-        assert df == pytest.approx(5, rel=0.1)
+        assert df == pytest.approx(10, rel=0.1)
         assert scale == pytest.approx(0.01, rel=0.03)
         assert loc == pytest.approx(0.001, abs=3e-4)
+
+    def test_student_t_keeps_mean_and_volatility_of_a_strategy_that_is_often_flat(self) -> None:
+        rng = np.random.default_rng(1)
+        r = 0.0003 + 0.008 * rng.standard_t(5, 4000) / np.sqrt(5 / 3)
+        r[rng.random(4000) < 0.3] = 0
+        df, loc, scale = fit_student_t(r)
+        assert loc == pytest.approx(r.mean())
+        assert scale * np.sqrt(df / (df - 2)) == pytest.approx(r.std(ddof=1))
+        sim = draw(r, "parametric", 2000, 250, rng, distribution="student_t")
+        assert sim.std() == pytest.approx(r.std(), rel=0.03)
+
+    def test_thin_tails_become_almost_normal(self) -> None:
+        df, _, _ = fit_student_t(np.random.default_rng(0).uniform(-1, 1, 500))
+        assert df == 200
 
     def test_scenarios_move_results_in_the_expected_direction(self) -> None:
         cfg = MonteCarloConfig(
