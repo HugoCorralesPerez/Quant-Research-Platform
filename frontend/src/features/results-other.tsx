@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import type { ChartSpec, Role } from "../charts/spec";
-import { day, num, pct, words } from "../lib/format";
+import { day, num, pct, words, pValue } from "../lib/format";
 import type {
   MLResult,
   MonteCarloPath,
@@ -420,7 +420,7 @@ export function RiskView({ r, synthetic }: { r: RiskResult; synthetic: boolean }
           {back ? (
             <p className="note" style={{ padding: "0 14px 12px" }}>
               Tested on past data, losses exceeded the {pct(back.level, 0)} VaR {num(back.breaches, 0)} times
-              against {num(back.expected, 0)} expected (p-value {num(back.p_value, 3)}).
+              against {num(back.expected, 0)} expected (p-value {pValue(back.p_value)}).
             </p>
           ) : null}
         </Panel>
@@ -696,6 +696,9 @@ const metricLabel: Record<string, string> = {
   r2_oos: "R² out-of-sample",
   rank_ic: "Rank correlation",
 };
+/** Lower case inside a sentence, except for acronyms. */
+const lower = (s: string) =>
+  /^[A-Z][a-z]/.test(s) && !s.startsWith("Brier") ? s.charAt(0).toLowerCase() + s.slice(1) : s;
 const mlName = (m: string) => metricLabel[m] ?? words(m);
 
 export function MLView({ r, synthetic }: { r: MLResult; synthetic: boolean }) {
@@ -756,7 +759,7 @@ export function MLView({ r, synthetic }: { r: MLResult; synthetic: boolean }) {
         <strong>
           {modelLabel(r.selected)} {VERDICT[r.significance.verdict]} “{modelLabel(r.reference).toLowerCase()}”
         </strong>{" "}
-        on the final test period (Diebold-Mariano p-value {num(r.significance.p_value, 3)}). A good prediction
+        on the final test period (Diebold-Mariano p-value {pValue(r.significance.p_value)}). A good prediction
         score would not prove that trading it makes money.
       </Callout>
       <Tabs
@@ -797,7 +800,7 @@ export function MLView({ r, synthetic }: { r: MLResult; synthetic: boolean }) {
                 },
                 {
                   id: "val",
-                  label: `Validation ${mlName(r.primary_metric)}`,
+                  label: `Validation ${lower(mlName(r.primary_metric))}`,
                   numeric: true,
                   value: (x) => x.v.summary[r.primary_metric]?.mean,
                   render: (x) => {
@@ -807,7 +810,7 @@ export function MLView({ r, synthetic }: { r: MLResult; synthetic: boolean }) {
                 },
                 ...metrics.map((m) => ({
                   id: m,
-                  label: `Test ${mlName(m)}`,
+                  label: `Test ${lower(mlName(m))}`,
                   numeric: true,
                   value: (x: { t: Record<string, Num> }) => x.t[m],
                   render: (x: { t: Record<string, Num> }) =>

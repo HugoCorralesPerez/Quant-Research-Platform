@@ -329,7 +329,7 @@ def simulate_portfolios(
         )
         if skipped:
             notes.append(
-                f"{method}: no solution on {skipped} rebalance dates; the previous weights were kept."
+                f"{method.replace('_', ' ').capitalize()}: no solution on {skipped} rebalance dates; the previous weights were kept."
             )
     if cfg.custom_weights is not None:
         w = np.array([cfg.custom_weights[d] for d in cfg.datasets])

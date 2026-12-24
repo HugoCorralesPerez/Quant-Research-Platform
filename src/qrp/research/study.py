@@ -15,7 +15,7 @@ from qrp.analytics.metrics import value_of
 from qrp.backtest.config import BacktestConfig
 from qrp.data.catalog import Catalog
 from qrp.experiments.tracking import ExperimentStore
-from qrp.reporting.document import num, pct
+from qrp.reporting.document import num, p_value, pct
 from qrp.reporting.service import ReportService
 from qrp.research.investigations import InvestigationService
 from qrp.validation.sweep import Objective
@@ -81,7 +81,7 @@ def judge(
             "id": "a",
             "label": "Out-of-sample Sharpe above Buy and Hold",
             "met": a is not None and a_ref is not None and a > a_ref,
-            "detail": f"{num(a, 3)} against {num(a_ref, 3)}",
+            "detail": f"{num(a, 4)} against {num(a_ref, 4)}",
         },
         {
             "id": "b",
@@ -95,13 +95,13 @@ def judge(
             "id": "c",
             "label": "Better than random timing",
             "met": timing is not None and timing["p_value"] < 0.05,
-            "detail": f"p = {num(timing['p_value'], 3)}" if timing else "undefined",
+            "detail": f"p-value {p_value(timing['p_value'])}" if timing else "undefined",
         },
         {
             "id": "d",
             "label": "Walk-forward Sharpe above Buy and Hold",
             "met": w is not None and w_ref is not None and w > w_ref,
-            "detail": f"{num(w, 3)} against {num(w_ref, 3)}",
+            "detail": f"{num(w, 4)} against {num(w_ref, 4)}",
         },
         {
             "id": "e",

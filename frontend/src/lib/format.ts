@@ -11,6 +11,10 @@ export function num(v: number | null | undefined, digits = 2): string {
 export const pct = (v: number | null | undefined, digits = 2): string =>
   v === null || v === undefined || !Number.isFinite(v) ? "—" : `${num(v * 100, digits)}\u00a0%`;
 
+/** A p-value is never zero, so small ones are shown as a bound. */
+export const pValue = (v: number | null | undefined): string =>
+  v !== null && v !== undefined && v < 0.001 ? "< 0.001" : num(v, 3);
+
 export function byUnit(v: number | null | undefined, unit: Unit | string): string {
   switch (unit) {
     case "percent":

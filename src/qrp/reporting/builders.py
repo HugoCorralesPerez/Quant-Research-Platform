@@ -22,6 +22,7 @@ from qrp.reporting.document import (
     Text,
     by_unit,
     num,
+    p_value,
     pct,
 )
 
@@ -552,7 +553,7 @@ def _robustness(r: _RESULT, prefix: str) -> list[Block]:
                     }
                 ],
                 height=240,
-                note=f"{t['draws']} random strategies invested {pct(t['exposure'], 0)} of the time, {t['mean_holding']} bars per trade on average. Share at least as good as the strategy: p = {num(t['p_value'], 3)}.",
+                note=f"{t['draws']} random strategies invested {pct(t['exposure'], 0)} of the time, {t['mean_holding']} bars per trade on average. Share at least as good as the strategy: p = {p_value(t['p_value'])}.",
             )
         )
     return blocks
@@ -710,10 +711,9 @@ def _ml(r: _RESULT, prefix: str) -> list[Block]:
         "worse": "is worse than",
         "unclear": "is not clearly better or worse than",
     }[sig["verdict"]]
-    p_value = "—" if sig["p_value"] is None else num(sig["p_value"], 3)
     blocks: list[Block] = [
         Text(
-            f"Target: {r['task']} over the next {r['horizon']} bars of {r['symbol']}. {r['selected'].replace('_', ' ').capitalize()} was chosen on validation data. On the untouched test period it {verdict} the best simple baseline ({r['reference'].replace('_', ' ')}; Diebold–Mariano p = {p_value})."
+            f"Target: {r['task']} over the next {r['horizon']} bars of {r['symbol']}. {r['selected'].replace('_', ' ').capitalize()} was chosen on validation data. On the untouched test period it {verdict} the best simple baseline ({r['reference'].replace('_', ' ')}; Diebold–Mariano p-value {p_value(sig['p_value'])})."
         ),
         Table(
             f"Validation {metric} by fold (lower is better)",

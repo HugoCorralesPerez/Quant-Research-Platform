@@ -131,18 +131,16 @@ def _universe_warnings(bars: list[Bars]) -> list[str]:
                 else "."
             )
         )
-    for b in bars:
-        if b.price_basis is PriceBasis.UNKNOWN and b.asset_class in {
-            AssetClass.EQUITY,
-            AssetClass.ETF,
-        }:
-            notes.append(
-                f"{b.symbol}: it is not known whether prices are adjusted for splits and dividends."
-            )
-        elif b.price_basis in {PriceBasis.RAW, PriceBasis.SPLIT_ADJUSTED}:
-            notes.append(f"{b.symbol}: prices exclude dividends, which understates long returns.")
-        if b.asset_class is AssetClass.FX:
-            notes.append(f"{b.symbol}: spot rates exclude the interest-rate differential (carry).")
+    unknown = [b.symbol for b in stocks if b.price_basis is PriceBasis.UNKNOWN]
+    raw = [b.symbol for b in bars if b.price_basis in {PriceBasis.RAW, PriceBasis.SPLIT_ADJUSTED}]
+    currencies = [b.symbol for b in bars if b.asset_class is AssetClass.FX]
+    for symbols, text in (
+        (unknown, "it is not known whether prices are adjusted for splits and dividends"),
+        (raw, "prices exclude dividends, which understates long returns"),
+        (currencies, "spot rates exclude the interest-rate differential (carry)"),
+    ):
+        if symbols:
+            notes.append(f"{', '.join(symbols)}: {text}.")
     return notes
 
 

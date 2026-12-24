@@ -50,7 +50,7 @@ _COLOR = {
     "muted": "#a3a8ad",
 }
 _INK, _INK2 = "#1c1e21", "#6c7278"
-_STYLE: Any = {
+CHART_STYLE: Any = {
     "font.family": "DejaVu Sans",
     "font.size": 8,
     "axes.edgecolor": "#b9bec3",
@@ -344,7 +344,7 @@ class _Pages:
 def render_pdf(doc: Document) -> bytes:
     buffer = io.BytesIO()
     metadata = {"Title": doc.title, "Subject": doc.subtitle, "Creator": "Quant Research Platform"}
-    with mpl.rc_context(_STYLE), PdfPages(buffer, metadata=metadata) as pdf:
+    with mpl.rc_context(CHART_STYLE), PdfPages(buffer, metadata=metadata) as pdf:
         page = _Pages(pdf, doc.title)
         page.new()
         page.text(doc.subtitle + ("   (synthetic data)" if doc.synthetic else ""), 9, color=_INK2)

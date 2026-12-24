@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import type { ChartSpec, Role, Series } from "../charts/spec";
 import { useReference } from "../lib/api";
-import { byUnit, day, moment, num, params, pct, words } from "../lib/format";
+import { byUnit, day, moment, num, params, pct, words, pValue } from "../lib/format";
 import type {
   BacktestResult,
   HoldoutResult,
@@ -1103,7 +1103,7 @@ export function RobustnessView({ r, synthetic }: { r: RobustResult; synthetic: b
                       p-value against random timing
                     </Help>
                   ),
-                  value: num(timing.p_value, 3),
+                  value: pValue(timing.p_value),
                   context: `${num(timing.draws, 0)} random strategies, median ${num(timing.median)}`,
                 },
               ]

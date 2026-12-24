@@ -117,6 +117,13 @@ def num(value: float | None, digits: int = 2) -> str:
     return "—" if value is None else f"{value:,.{digits}f}".replace("-", "−")
 
 
+def p_value(value: float | None) -> str:
+    """A p-value is never zero, so small ones are shown as a bound."""
+    if value is None:
+        return "—"
+    return "< 0.001" if value < 0.001 else num(value, 3)
+
+
 def by_unit(value: float | None, unit: str) -> str:
     if value is None:
         return "—"
