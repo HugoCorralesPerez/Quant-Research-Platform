@@ -1,0 +1,25 @@
+{
+  "title": "Moving-average crossover on EUR/USD",
+  "objective": "Find out whether a classic trend-following rule times EUR/USD better than simply holding euros.",
+  "hypothesis": "When the 50-day average of EUR/USD is above its 200-day average, the euro tends to keep rising, so holding euros only then gives a better risk-adjusted return than holding them always.",
+  "variables": "Independent: position implied by the crossover (long or flat). Dependent: return net of costs, Sharpe ratio, drawdown. Controls: costs, execution delay, exposure and holding period of random strategies.",
+  "limitations": "ECB reference rates are published once a day for information and cannot be traded; a real order would get a different price. Interest-rate differentials between the euro and the dollar are not included, so returns are those of the spot rate only.",
+  "symbol": "EURUSD",
+  "backtest": {
+    "strategy": { "kind": "library", "id": "ma_crossover", "params": { "fast": 50, "slow": 200 } },
+    "initial_capital": 100000,
+    "execution": "next_close",
+    "costs": { "commission_bps": 1, "slippage_bps": 1 }
+  },
+  "grid": {
+    "fast": [10, 20, 30, 40, 50, 60, 80, 100],
+    "slow": [100, 125, 150, 175, 200, 225, 250, 300]
+  },
+  "metric": "sharpe",
+  "split": "2016-01-01",
+  "train_bars": 1280,
+  "test_bars": 256,
+  "stress_multiple": 5,
+  "seed": 11,
+  "tags": ["demo", "trend"]
+}

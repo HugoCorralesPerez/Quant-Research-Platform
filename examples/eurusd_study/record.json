@@ -1,0 +1,543 @@
+{
+  "verdict": "not supported",
+  "criteria": [
+    {
+      "id": "a",
+      "label": "Out-of-sample Sharpe above Buy and Hold",
+      "met": false,
+      "detail": "0.0283 against 0.0284"
+    },
+    {
+      "id": "b",
+      "label": "Sharpe difference distinguishable from zero",
+      "met": false,
+      "detail": "difference 0.063, 95 % interval \u22120.260 to 0.370"
+    },
+    {
+      "id": "c",
+      "label": "Better than random timing",
+      "met": false,
+      "detail": "p-value 0.358"
+    },
+    {
+      "id": "d",
+      "label": "Walk-forward Sharpe above Buy and Hold",
+      "met": true,
+      "detail": "0.0472 against \u22120.0407"
+    },
+    {
+      "id": "e",
+      "label": "Positive return at 5 times the costs",
+      "met": true,
+      "detail": "0.12 % a year"
+    }
+  ],
+  "results": "Over the whole period the strategy returned 0.25 % a year with a Sharpe ratio of 0.07 and a maximum drawdown of \u221229.05 %. Buy and Hold returned \u22120.35 % a year, with 0.01 and \u221240.18 %.",
+  "conclusion": "The hypothesis is not supported: 2 of 5 criteria hold. (a) Out-of-sample Sharpe above Buy and Hold: not met (0.0283 against 0.0284); (b) Sharpe difference distinguishable from zero: not met (difference 0.063, 95 % interval \u22120.260 to 0.370); (c) Better than random timing: not met (p-value 0.358); (d) Walk-forward Sharpe above Buy and Hold: met (0.0472 against \u22120.0407); (e) Positive return at 5 times the costs: met (0.12 % a year). The data do not show a timing ability that can be told apart from chance. This does not prove that none exists, only that this test did not find it.",
+  "experiments": [
+    {
+      "id": 1,
+      "name": "Declared parameters, whole period",
+      "kind": "backtest",
+      "hypothesis": "When the 50-day average of EUR/USD is above its 200-day average, the euro tends to keep rising, so holding euros only then gives a better risk-adjusted return than holding them always.",
+      "config": {
+        "datasets": [
+          1
+        ],
+        "strategy": {
+          "kind": "library",
+          "id": "ma_crossover",
+          "name": null,
+          "params": {
+            "fast": 50,
+            "slow": 200
+          },
+          "rules": null,
+          "code": null
+        },
+        "start": null,
+        "end": null,
+        "frequency": null,
+        "use_adjusted": false,
+        "initial_capital": 100000.0,
+        "execution": "next_close",
+        "costs": {
+          "commission_bps": 1.0,
+          "commission_fixed": 0.0,
+          "commission_min": 0.0,
+          "slippage_bps": 1.0,
+          "cash_rate": 0.0,
+          "margin_rate": 0.0,
+          "borrow_rate": 0.0
+        },
+        "sizing": {
+          "method": "percent_equity",
+          "value": 1.0,
+          "vol_window": 20,
+          "max_leverage": 1.0,
+          "integer_units": false,
+          "rebalance_every": null,
+          "rebalance_tolerance": 0.0
+        },
+        "risk": {
+          "stop_loss": null,
+          "take_profit": null,
+          "trailing_stop": null,
+          "max_holding_bars": null,
+          "max_position_weight": null,
+          "max_drawdown": null,
+          "intrabar_policy": "pessimistic"
+        },
+        "benchmark": null,
+        "risk_free_rate": 0.0,
+        "allow_same_close": false,
+        "allow_failed_quality": false,
+        "allow_mixed_basis": false
+      },
+      "data": [
+        {
+          "version_id": 1,
+          "symbol": "EURUSD",
+          "source": "European Central Bank \u2014 euro reference rates",
+          "content_hash": "85bcef04e6954f6cfee1aa3fc1820b8f0a8d1eb1122624b535680df27991c17e",
+          "frequency": "1d",
+          "currency": "USD",
+          "origin": "real",
+          "price_basis": "not_applicable",
+          "start": "1999-01-04T00:00:00+00:00",
+          "end": "2026-12-23T00:00:00+00:00",
+          "rows": 7164
+        }
+      ],
+      "metrics": {
+        "total_return": 0.0717124217,
+        "cagr": 0.00247946607,
+        "volatility": 0.0604301518,
+        "sharpe": 0.0711922447,
+        "sortino": 0.0988418721,
+        "calmar": 0.00853387469,
+        "max_drawdown": -0.290543998,
+        "var_95": 0.00649824116,
+        "total_trades": 22.0,
+        "win_rate": 0.318181818,
+        "profit_factor": 1.14187899,
+        "exposure": 0.505304299,
+        "turnover": 1.57084861,
+        "cost_drag": 0.00968257743,
+        "excess_return": 0.00602255898
+      },
+      "config_hash": "908c08602f72529d8be0b52f3f687e9d59976407fd6709c245be4b4d498f9886",
+      "result_hash": "28232b1aa376b6fa0c9aac246c9496bf3f4e96cb8c72b6403148f30f5dbcb3e9",
+      "seed": null,
+      "code_version": {
+        "package": "0.1.0",
+        "commit": "b64c751f2e84da6eda7b3dd5e9773e255ca05502",
+        "dirty": false
+      },
+      "environment": {
+        "python": "3.13.18",
+        "platform": "macOS-26.7.1-arm64-arm-64bit-Mach-O",
+        "numpy": "2.5.5",
+        "pandas": "3.1.2",
+        "scipy": "1.18.1",
+        "scikit-learn": "1.10.0",
+        "statsmodels": "0.15.0"
+      },
+      "created_at": "2026-12-24T14:54:56.470150+00:00"
+    },
+    {
+      "id": 2,
+      "name": "Selection before 2016-01-01, test after",
+      "kind": "holdout",
+      "hypothesis": "When the 50-day average of EUR/USD is above its 200-day average, the euro tends to keep rising, so holding euros only then gives a better risk-adjusted return than holding them always.",
+      "config": {
+        "backtest": {
+          "datasets": [
+            1
+          ],
+          "strategy": {
+            "kind": "library",
+            "id": "ma_crossover",
+            "name": null,
+            "params": {
+              "fast": 50,
+              "slow": 200
+            },
+            "rules": null,
+            "code": null
+          },
+          "start": null,
+          "end": null,
+          "frequency": null,
+          "use_adjusted": false,
+          "initial_capital": 100000.0,
+          "execution": "next_close",
+          "costs": {
+            "commission_bps": 1.0,
+            "commission_fixed": 0.0,
+            "commission_min": 0.0,
+            "slippage_bps": 1.0,
+            "cash_rate": 0.0,
+            "margin_rate": 0.0,
+            "borrow_rate": 0.0
+          },
+          "sizing": {
+            "method": "percent_equity",
+            "value": 1.0,
+            "vol_window": 20,
+            "max_leverage": 1.0,
+            "integer_units": false,
+            "rebalance_every": null,
+            "rebalance_tolerance": 0.0
+          },
+          "risk": {
+            "stop_loss": null,
+            "take_profit": null,
+            "trailing_stop": null,
+            "max_holding_bars": null,
+            "max_position_weight": null,
+            "max_drawdown": null,
+            "intrabar_policy": "pessimistic"
+          },
+          "benchmark": null,
+          "risk_free_rate": 0.0,
+          "allow_same_close": false,
+          "allow_failed_quality": false,
+          "allow_mixed_basis": false
+        },
+        "grid": {
+          "fast": [
+            10.0,
+            20.0,
+            30.0,
+            40.0,
+            50.0,
+            60.0,
+            80.0,
+            100.0
+          ],
+          "slow": [
+            100.0,
+            125.0,
+            150.0,
+            175.0,
+            200.0,
+            225.0,
+            250.0,
+            300.0
+          ]
+        },
+        "objective": "sharpe",
+        "split": "2016-01-01"
+      },
+      "data": [
+        {
+          "version_id": 1,
+          "symbol": "EURUSD",
+          "source": "European Central Bank \u2014 euro reference rates",
+          "content_hash": "85bcef04e6954f6cfee1aa3fc1820b8f0a8d1eb1122624b535680df27991c17e",
+          "frequency": "1d",
+          "currency": "USD",
+          "origin": "real",
+          "price_basis": "not_applicable",
+          "start": "1999-01-04T00:00:00+00:00",
+          "end": "2026-12-23T00:00:00+00:00",
+          "rows": 7164
+        }
+      ],
+      "metrics": {
+        "total_return": -0.0309248842,
+        "cagr": -0.00286001952,
+        "volatility": 0.0472606915,
+        "sharpe": -0.0369360592,
+        "sortino": -0.0527487086,
+        "calmar": -0.0168380525,
+        "max_drawdown": -0.169854532,
+        "var_95": 0.00487455925,
+        "total_trades": 26.0,
+        "win_rate": 0.423076923,
+        "profit_factor": 0.887154157,
+        "exposure": 0.438278193,
+        "turnover": 4.73392551,
+        "cost_drag": 0.0101702158,
+        "excess_return": -0.00227140695
+      },
+      "config_hash": "c9f663c80cd4d9f83e479cb5713f9c0121c9998002240229e504cde3a7ad2898",
+      "result_hash": "cee2fc8e7e6ff7201583fe19c5888c79602c75c79ecc0f370b6b9544e36b94b8",
+      "seed": null,
+      "code_version": {
+        "package": "0.1.0",
+        "commit": "b64c751f2e84da6eda7b3dd5e9773e255ca05502",
+        "dirty": false
+      },
+      "environment": {
+        "python": "3.13.18",
+        "platform": "macOS-26.7.1-arm64-arm-64bit-Mach-O",
+        "numpy": "2.5.5",
+        "pandas": "3.1.2",
+        "scipy": "1.18.1",
+        "scikit-learn": "1.10.0",
+        "statsmodels": "0.15.0"
+      },
+      "created_at": "2026-12-24T14:54:57.792910+00:00"
+    },
+    {
+      "id": 3,
+      "name": "Parameters re-selected over time",
+      "kind": "walk_forward",
+      "hypothesis": "When the 50-day average of EUR/USD is above its 200-day average, the euro tends to keep rising, so holding euros only then gives a better risk-adjusted return than holding them always.",
+      "config": {
+        "backtest": {
+          "datasets": [
+            1
+          ],
+          "strategy": {
+            "kind": "library",
+            "id": "ma_crossover",
+            "name": null,
+            "params": {
+              "fast": 50,
+              "slow": 200
+            },
+            "rules": null,
+            "code": null
+          },
+          "start": null,
+          "end": null,
+          "frequency": null,
+          "use_adjusted": false,
+          "initial_capital": 100000.0,
+          "execution": "next_close",
+          "costs": {
+            "commission_bps": 1.0,
+            "commission_fixed": 0.0,
+            "commission_min": 0.0,
+            "slippage_bps": 1.0,
+            "cash_rate": 0.0,
+            "margin_rate": 0.0,
+            "borrow_rate": 0.0
+          },
+          "sizing": {
+            "method": "percent_equity",
+            "value": 1.0,
+            "vol_window": 20,
+            "max_leverage": 1.0,
+            "integer_units": false,
+            "rebalance_every": null,
+            "rebalance_tolerance": 0.0
+          },
+          "risk": {
+            "stop_loss": null,
+            "take_profit": null,
+            "trailing_stop": null,
+            "max_holding_bars": null,
+            "max_position_weight": null,
+            "max_drawdown": null,
+            "intrabar_policy": "pessimistic"
+          },
+          "benchmark": null,
+          "risk_free_rate": 0.0,
+          "allow_same_close": false,
+          "allow_failed_quality": false,
+          "allow_mixed_basis": false
+        },
+        "grid": {
+          "fast": [
+            10.0,
+            20.0,
+            30.0,
+            40.0,
+            50.0,
+            60.0,
+            80.0,
+            100.0
+          ],
+          "slow": [
+            100.0,
+            125.0,
+            150.0,
+            175.0,
+            200.0,
+            225.0,
+            250.0,
+            300.0
+          ]
+        },
+        "objective": "sharpe",
+        "train_bars": 1280,
+        "test_bars": 256,
+        "mode": "rolling"
+      },
+      "data": [
+        {
+          "version_id": 1,
+          "symbol": "EURUSD",
+          "source": "European Central Bank \u2014 euro reference rates",
+          "content_hash": "85bcef04e6954f6cfee1aa3fc1820b8f0a8d1eb1122624b535680df27991c17e",
+          "frequency": "1d",
+          "currency": "USD",
+          "origin": "real",
+          "price_basis": "not_applicable",
+          "start": "1999-01-04T00:00:00+00:00",
+          "end": "2026-12-23T00:00:00+00:00",
+          "rows": 7164
+        }
+      ],
+      "metrics": {
+        "total_return": 0.0243476823,
+        "cagr": 0.00104817682,
+        "volatility": 0.0588803963,
+        "sharpe": 0.0472350165,
+        "sortino": 0.0656395064,
+        "calmar": 0.00443593713,
+        "max_drawdown": -0.236292082,
+        "var_95": 0.00638504606,
+        "total_trades": 29.0,
+        "win_rate": 0.448275862,
+        "profit_factor": 1.04408745,
+        "exposure": 0.524983005,
+        "turnover": 2.52273889,
+        "cost_drag": 0.0131372671,
+        "excess_return": 0.00846173076,
+        "efficiency": -0.257629227
+      },
+      "config_hash": "1a095b45eb8776b22604afdd2a406819b9e100f329d0ea692dac0f3ea296668b",
+      "result_hash": "22c3f5a2adaa9f78029b7f98a46059f29baef0ca1ca9d5605edb7d9b9ac3a438",
+      "seed": null,
+      "code_version": {
+        "package": "0.1.0",
+        "commit": "b64c751f2e84da6eda7b3dd5e9773e255ca05502",
+        "dirty": false
+      },
+      "environment": {
+        "python": "3.13.18",
+        "platform": "macOS-26.7.1-arm64-arm-64bit-Mach-O",
+        "numpy": "2.5.5",
+        "pandas": "3.1.2",
+        "scipy": "1.18.1",
+        "scikit-learn": "1.10.0",
+        "statsmodels": "0.15.0"
+      },
+      "created_at": "2026-12-24T14:55:07.866569+00:00"
+    },
+    {
+      "id": 4,
+      "name": "Stress tests of the declared parameters",
+      "kind": "robustness",
+      "hypothesis": "When the 50-day average of EUR/USD is above its 200-day average, the euro tends to keep rising, so holding euros only then gives a better risk-adjusted return than holding them always.",
+      "config": {
+        "backtest": {
+          "datasets": [
+            1
+          ],
+          "strategy": {
+            "kind": "library",
+            "id": "ma_crossover",
+            "name": null,
+            "params": {
+              "fast": 50,
+              "slow": 200
+            },
+            "rules": null,
+            "code": null
+          },
+          "start": null,
+          "end": null,
+          "frequency": null,
+          "use_adjusted": false,
+          "initial_capital": 100000.0,
+          "execution": "next_close",
+          "costs": {
+            "commission_bps": 1.0,
+            "commission_fixed": 0.0,
+            "commission_min": 0.0,
+            "slippage_bps": 1.0,
+            "cash_rate": 0.0,
+            "margin_rate": 0.0,
+            "borrow_rate": 0.0
+          },
+          "sizing": {
+            "method": "percent_equity",
+            "value": 1.0,
+            "vol_window": 20,
+            "max_leverage": 1.0,
+            "integer_units": false,
+            "rebalance_every": null,
+            "rebalance_tolerance": 0.0
+          },
+          "risk": {
+            "stop_loss": null,
+            "take_profit": null,
+            "trailing_stop": null,
+            "max_holding_bars": null,
+            "max_position_weight": null,
+            "max_drawdown": null,
+            "intrabar_policy": "pessimistic"
+          },
+          "benchmark": null,
+          "risk_free_rate": 0.0,
+          "allow_same_close": false,
+          "allow_failed_quality": false,
+          "allow_mixed_basis": false
+        },
+        "cost_multipliers": [
+          0.0,
+          1.0,
+          2.0,
+          5.0,
+          10.0
+        ],
+        "delays": [
+          0,
+          1,
+          2,
+          5
+        ],
+        "noise_draws": 30,
+        "noise_scale": 0.25,
+        "random_draws": 200,
+        "bootstrap_draws": 2000,
+        "block": 21,
+        "seed": 11
+      },
+      "data": [
+        {
+          "version_id": 1,
+          "symbol": "EURUSD",
+          "source": "European Central Bank \u2014 euro reference rates",
+          "content_hash": "85bcef04e6954f6cfee1aa3fc1820b8f0a8d1eb1122624b535680df27991c17e",
+          "frequency": "1d",
+          "currency": "USD",
+          "origin": "real",
+          "price_basis": "not_applicable",
+          "start": "1999-01-04T00:00:00+00:00",
+          "end": "2026-12-23T00:00:00+00:00",
+          "rows": 7164
+        }
+      ],
+      "metrics": {
+        "sharpe": 0.0711922447,
+        "max_drawdown": -0.290543998,
+        "random_timing_p": 0.358208955
+      },
+      "config_hash": "d2cf3e4ca614e64ec7854f0bd82618467a6d72ed4063f9300733ce17c3f05f37",
+      "result_hash": "b7bf44da6db274de1213b3eed61dd7660ac95cb6f097337a2aee8c79b079d7a2",
+      "seed": 11,
+      "code_version": {
+        "package": "0.1.0",
+        "commit": "b64c751f2e84da6eda7b3dd5e9773e255ca05502",
+        "dirty": false
+      },
+      "environment": {
+        "python": "3.13.18",
+        "platform": "macOS-26.7.1-arm64-arm-64bit-Mach-O",
+        "numpy": "2.5.5",
+        "pandas": "3.1.2",
+        "scipy": "1.18.1",
+        "scikit-learn": "1.10.0",
+        "statsmodels": "0.15.0"
+      },
+      "created_at": "2026-12-24T14:55:11.260563+00:00"
+    }
+  ]
+}

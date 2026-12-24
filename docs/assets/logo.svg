@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 128" role="img" aria-label="Quant Research Platform" font-family="'IBM Plex Sans','Helvetica Neue',Arial,sans-serif">
+<rect width="640" height="128" fill="#0d0e10"/>
+<g transform="translate(28 24) scale(2.5)"><path d="M5 23.5 17 15.5" stroke="#ebe9e4" stroke-width="5" fill="none"/><path d="M7.2 22 15.6 16.4" stroke="#0d0e10" stroke-width="2" fill="none"/><path d="M17 15.5 27 6.5" stroke="#ebe9e4" stroke-width="5" fill="none"/><path d="M17 4v24" stroke="#ebe9e4" stroke-width="1"/></g>
+<text x="128" y="62" font-size="34" fill="#ebe9e4" font-weight="600" text-anchor="start">Quant Research Platform</text>
+<text x="129" y="91" font-size="17" fill="#8d9297" font-weight="400" text-anchor="start">Research, backtesting and risk, on your own computer</text>
+</svg>

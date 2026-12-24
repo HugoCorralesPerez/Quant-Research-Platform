@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 330" role="img" aria-label="Research workflow" font-family="'IBM Plex Sans','Helvetica Neue',Arial,sans-serif">
+<rect width="1120" height="330" fill="#0d0e10"/>
+<defs><marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 8 4 0 8z" fill="#8d9297"/></marker></defs>
+<rect x="32" y="32" width="161" height="98" fill="#15171a" stroke="#34383d"/>
+<text x="48" y="59" font-size="15" fill="#ebe9e4" font-weight="600" text-anchor="start">Data</text>
+<text x="48" y="81" font-size="13" fill="#b0b3b5" font-weight="400" text-anchor="start">Import a version</text>
+<text x="48" y="100" font-size="13" fill="#b0b3b5" font-weight="400" text-anchor="start">Check its quality</text>
+<path d="M194 81 L209 81" stroke="#8d9297" fill="none" marker-end="url(#a)"/>
+<rect x="211" y="32" width="161" height="98" fill="#15171a" stroke="#34383d"/>
+<text x="227" y="59" font-size="15" fill="#ebe9e4" font-weight="600" text-anchor="start">Hypothesis</text>
+<text x="227" y="81" font-size="13" fill="#b0b3b5" font-weight="400" text-anchor="start">Write the idea</text>
+<text x="227" y="100" font-size="13" fill="#b0b3b5" font-weight="400" text-anchor="start">and the rule first</text>
+<path d="M373 81 L388 81" stroke="#8d9297" fill="none" marker-end="url(#a)"/>
+<rect x="390" y="32" width="161" height="98" fill="#15171a" stroke="#34383d"/>
+<text x="406" y="59" font-size="15" fill="#ebe9e4" font-weight="600" text-anchor="start">Backtest</text>
+<text x="406" y="81" font-size="13" fill="#b0b3b5" font-weight="400" text-anchor="start">Declared parameters</text>
+<text x="406" y="100" font-size="13" fill="#b0b3b5" font-weight="400" text-anchor="start">against Buy and Hold</text>
+<path d="M552 81 L567 81" stroke="#8d9297" fill="none" marker-end="url(#a)"/>
+<rect x="569" y="32" width="161" height="98" fill="#15171a" stroke="#34383d"/>
+<text x="585" y="59" font-size="15" fill="#ebe9e4" font-weight="600" text-anchor="start">Validation</text>
+<text x="585" y="81" font-size="13" fill="#b0b3b5" font-weight="400" text-anchor="start">Holdout, walk-forward</text>
+<text x="585" y="100" font-size="13" fill="#b0b3b5" font-weight="400" text-anchor="start">Overfitting</text>
+<path d="M731 81 L746 81" stroke="#8d9297" fill="none" marker-end="url(#a)"/>
+<rect x="748" y="32" width="161" height="98" fill="#15171a" stroke="#34383d"/>
+<text x="764" y="59" font-size="15" fill="#ebe9e4" font-weight="600" text-anchor="start">Stress</text>
+<text x="764" y="81" font-size="13" fill="#b0b3b5" font-weight="400" text-anchor="start">Costs, delays, noise</text>
+<text x="764" y="100" font-size="13" fill="#b0b3b5" font-weight="400" text-anchor="start">Random timing</text>
+<path d="M910 81 L925 81" stroke="#8d9297" fill="none" marker-end="url(#a)"/>
+<rect x="927" y="32" width="161" height="98" fill="#15171a" stroke="#34383d"/>
+<text x="943" y="59" font-size="15" fill="#ebe9e4" font-weight="600" text-anchor="start">Decision</text>
+<text x="943" y="81" font-size="13" fill="#b0b3b5" font-weight="400" text-anchor="start">Apply the rule</text>
+<text x="943" y="100" font-size="13" fill="#b0b3b5" font-weight="400" text-anchor="start">Report and record</text>
+<text x="32" y="176" font-size="15" fill="#ebe9e4" font-weight="600" text-anchor="start">Which data each step may use</text>
+<text x="32" y="208" font-size="13" fill="#b0b3b5" font-weight="400" text-anchor="start">Holdout</text>
+<rect x="190" y="196" width="560" height="14" fill="none" stroke="#8d9297"/>
+<rect x="750" y="196" width="338" height="14" fill="#ebe9e4" stroke="#ebe9e4"/>
+<text x="32" y="236" font-size="13" fill="#b0b3b5" font-weight="400" text-anchor="start">Walk-forward</text>
+<rect x="190" y="224" width="448" height="14" fill="none" stroke="#8d9297"/>
+<rect x="638" y="224" width="150" height="14" fill="#ebe9e4" stroke="#ebe9e4"/>
+<text x="32" y="256" font-size="13" fill="#b0b3b5" font-weight="400" text-anchor="start"></text>
+<rect x="340" y="244" width="448" height="14" fill="none" stroke="#8d9297"/>
+<rect x="788" y="244" width="150" height="14" fill="#ebe9e4" stroke="#ebe9e4"/>
+<text x="32" y="276" font-size="13" fill="#b0b3b5" font-weight="400" text-anchor="start"></text>
+<rect x="490" y="264" width="448" height="14" fill="none" stroke="#8d9297"/>
+<rect x="938" y="264" width="150" height="14" fill="#ebe9e4" stroke="#ebe9e4"/>
+<rect x="190" y="298" width="22" height="12" fill="none" stroke="#8d9297"/><text x="220" y="309" font-size="13" fill="#b0b3b5" font-weight="400" text-anchor="start">Used to choose parameters</text><rect x="410" y="298" width="22" height="12" fill="#ebe9e4"/><text x="440" y="309" font-size="13" fill="#b0b3b5" font-weight="400" text-anchor="start">Out-of-sample: used to judge them</text>
+</svg>

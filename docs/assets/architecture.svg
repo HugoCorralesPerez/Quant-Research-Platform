@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 700" role="img" aria-label="QRP architecture" font-family="'IBM Plex Sans','Helvetica Neue',Arial,sans-serif">
+<rect width="1120" height="700" fill="#0d0e10"/>
+<defs><marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 8 4 0 8z" fill="#8d9297"/></marker></defs>
+<text x="32" y="66" font-size="13" fill="#8d9297" font-weight="400" text-anchor="start">Use</text>
+<rect x="190" y="32" width="430" height="78" fill="#15171a" stroke="#34383d"/>
+<text x="206" y="59" font-size="15" fill="#ebe9e4" font-weight="600" text-anchor="start">Web application</text>
+<text x="206" y="81" font-size="13" fill="#b0b3b5" font-weight="400" text-anchor="start">React, TypeScript and ECharts. 12 sections.</text>
+<rect x="660" y="32" width="428" height="78" fill="#15171a" stroke="#34383d"/>
+<text x="676" y="59" font-size="15" fill="#ebe9e4" font-weight="600" text-anchor="start">Command line</text>
+<text x="676" y="81" font-size="13" fill="#b0b3b5" font-weight="400" text-anchor="start">seed, demo, study, run, reproduce, serve</text>
+<text x="32" y="178" font-size="13" fill="#8d9297" font-weight="400" text-anchor="start">Entry</text>
+<rect x="190" y="146" width="430" height="78" fill="#15171a" stroke="#34383d"/>
+<text x="206" y="173" font-size="15" fill="#ebe9e4" font-weight="600" text-anchor="start">HTTP API</text>
+<text x="206" y="195" font-size="13" fill="#b0b3b5" font-weight="400" text-anchor="start">FastAPI on 127.0.0.1. Validates input, host and origin.</text>
+<rect x="660" y="146" width="428" height="78" fill="#15171a" stroke="#34383d"/>
+<text x="676" y="173" font-size="15" fill="#ebe9e4" font-weight="600" text-anchor="start">Services</text>
+<text x="676" y="195" font-size="13" fill="#b0b3b5" font-weight="400" text-anchor="start">One table of analyses, shared by API and command line</text>
+<path d="M405 110 L405 144" stroke="#8d9297" fill="none" marker-end="url(#a)"/>
+<path d="M874 110 L874 144" stroke="#8d9297" fill="none" marker-end="url(#a)"/>
+<path d="M620 185 L658 185" stroke="#8d9297" fill="none" marker-end="url(#a)"/>
+<text x="32" y="292" font-size="13" fill="#8d9297" font-weight="400" text-anchor="start">Records</text>
+<rect x="190" y="260" width="286" height="78" fill="#15171a" stroke="#34383d"/>
+<text x="206" y="287" font-size="15" fill="#ebe9e4" font-weight="600" text-anchor="start">Experiments</text>
+<text x="206" y="309" font-size="13" fill="#b0b3b5" font-weight="400" text-anchor="start">Save, compare, reproduce</text>
+<rect x="496" y="260" width="286" height="78" fill="#15171a" stroke="#34383d"/>
+<text x="512" y="287" font-size="15" fill="#ebe9e4" font-weight="600" text-anchor="start">Investigations</text>
+<text x="512" y="309" font-size="13" fill="#b0b3b5" font-weight="400" text-anchor="start">Hypothesis, notebook, study</text>
+<rect x="802" y="260" width="286" height="78" fill="#15171a" stroke="#34383d"/>
+<text x="818" y="287" font-size="15" fill="#ebe9e4" font-weight="600" text-anchor="start">Reports</text>
+<text x="818" y="309" font-size="13" fill="#b0b3b5" font-weight="400" text-anchor="start">HTML, PDF, Excel, JSON</text>
+<path d="M874 224 L874 258" stroke="#8d9297" fill="none" marker-end="url(#a)"/>
+<text x="32" y="408" font-size="13" fill="#8d9297" font-weight="400" text-anchor="start">Analysis</text>
+<rect x="190" y="374" width="898" height="142" fill="#15171a" stroke="#34383d"/>
+<text x="206" y="402" font-size="15" fill="#ebe9e4" font-weight="600" text-anchor="start">Strategies</text>
+<text x="206" y="422" font-size="13" fill="#b0b3b5" font-weight="400" text-anchor="start">Library, rules, Python</text>
+<text x="428" y="402" font-size="15" fill="#ebe9e4" font-weight="600" text-anchor="start">Backtesting</text>
+<text x="428" y="422" font-size="13" fill="#b0b3b5" font-weight="400" text-anchor="start">Orders, fills, costs</text>
+<text x="650" y="402" font-size="15" fill="#ebe9e4" font-weight="600" text-anchor="start">Validation</text>
+<text x="650" y="422" font-size="13" fill="#b0b3b5" font-weight="400" text-anchor="start">Holdout, walk-forward</text>
+<text x="872" y="402" font-size="15" fill="#ebe9e4" font-weight="600" text-anchor="start">Metrics</text>
+<text x="872" y="422" font-size="13" fill="#b0b3b5" font-weight="400" text-anchor="start">One definition each</text>
+<text x="206" y="464" font-size="15" fill="#ebe9e4" font-weight="600" text-anchor="start">Portfolio</text>
+<text x="206" y="484" font-size="13" fill="#b0b3b5" font-weight="400" text-anchor="start">Five methods, simulated</text>
+<text x="428" y="464" font-size="15" fill="#ebe9e4" font-weight="600" text-anchor="start">Risk</text>
+<text x="428" y="484" font-size="13" fill="#b0b3b5" font-weight="400" text-anchor="start">VaR, stress, limits</text>
+<text x="650" y="464" font-size="15" fill="#ebe9e4" font-weight="600" text-anchor="start">Monte Carlo</text>
+<text x="650" y="484" font-size="13" fill="#b0b3b5" font-weight="400" text-anchor="start">Four methods</text>
+<text x="872" y="464" font-size="15" fill="#ebe9e4" font-weight="600" text-anchor="start">Machine learning</text>
+<text x="872" y="484" font-size="13" fill="#b0b3b5" font-weight="400" text-anchor="start">Purged validation</text>
+<path d="M639 338 L639 372" stroke="#8d9297" fill="none" marker-end="url(#a)"/>
+<text x="32" y="584" font-size="13" fill="#8d9297" font-weight="400" text-anchor="start">Data</text>
+<rect x="190" y="552" width="286" height="116" fill="#15171a" stroke="#34383d"/>
+<text x="206" y="579" font-size="15" fill="#ebe9e4" font-weight="600" text-anchor="start">Catalogue</text>
+<text x="206" y="601" font-size="13" fill="#b0b3b5" font-weight="400" text-anchor="start">Immutable versions</text>
+<text x="206" y="620" font-size="13" fill="#b0b3b5" font-weight="400" text-anchor="start">Identified by content hash</text>
+<text x="206" y="639" font-size="13" fill="#b0b3b5" font-weight="400" text-anchor="start">Loads verified series</text>
+<rect x="496" y="552" width="286" height="116" fill="#15171a" stroke="#34383d"/>
+<text x="512" y="579" font-size="15" fill="#ebe9e4" font-weight="600" text-anchor="start">Quality</text>
+<text x="512" y="601" font-size="13" fill="#b0b3b5" font-weight="400" text-anchor="start">Critical problems block</text>
+<text x="512" y="620" font-size="13" fill="#b0b3b5" font-weight="400" text-anchor="start">Warnings travel with results</text>
+<text x="512" y="639" font-size="13" fill="#b0b3b5" font-weight="400" text-anchor="start">Prices are never repaired</text>
+<rect x="802" y="552" width="286" height="116" fill="#15171a" stroke="#34383d"/>
+<text x="818" y="579" font-size="15" fill="#ebe9e4" font-weight="600" text-anchor="start">Sources</text>
+<text x="818" y="601" font-size="13" fill="#b0b3b5" font-weight="400" text-anchor="start">ECB and EIA files included</text>
+<text x="818" y="620" font-size="13" fill="#b0b3b5" font-weight="400" text-anchor="start">Your CSV and Parquet files</text>
+<text x="818" y="639" font-size="13" fill="#b0b3b5" font-weight="400" text-anchor="start">Bitstamp, synthetic universe</text>
+<path d="M333 550 L333 518" stroke="#8d9297" fill="none" marker-end="url(#a)"/>
+<path d="M494 610 L478 610" stroke="#8d9297" fill="none" marker-end="url(#a)"/>
+<path d="M800 610 L784 610" stroke="#8d9297" fill="none" marker-end="url(#a)"/>
+</svg>
