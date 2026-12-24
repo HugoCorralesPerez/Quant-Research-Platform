@@ -1,0 +1,61 @@
+/*
+ * Design tokens. One rule organises the palette: the interface has no hue.
+ * Any colour on screen is data or a state. Selection and focus use light, not colour.
+ */
+:root {
+  color-scheme: dark;
+
+  /* Surfaces, from the back of the screen to the front */
+  --bg: #0d0e10;
+  --panel: #15171a;
+  --raised: #1d2024;
+  --well: #0f1113;
+  --line: #25292e;
+  --line-2: #3b4148;
+
+  /* Text */
+  --ink: #ebe9e4;
+  --ink-2: #b0b3b5;
+  --ink-3: #8d9297;
+  --ink-inverse: #15171a;
+
+  /* Data series: fixed order, validated for colour-vision deficiency on --panel */
+  --s-strategy: #4f94e8;
+  --s-accent2: #dd7a35;
+  --s-accent3: #22a78f;
+  --s-accent4: #c7950f;
+  --s-accent5: #d85a93;
+  --s-accent6: #45a84a;
+  --s-accent7: #9585ea;
+  --s-accent8: #e0605c;
+  --s-benchmark: #8d9399;
+  --s-price: #d9d7d1;
+
+  /* States: always next to an icon or a word */
+  --gain: #2ba88f;
+  --loss: #e5645f;
+  --ok: #2ba88f;
+  --warn: #e0a526;
+  --bad: #e5645f;
+
+  /* Synthetic data wears this hatch wherever it appears */
+  --hatch: repeating-linear-gradient(45deg, #34393f 0 3px, #1d2024 3px 6px);
+
+  /* Type */
+  --ui: "IBM Plex Sans Condensed", "Arial Narrow", system-ui, sans-serif;
+  --prose: "IBM Plex Sans", system-ui, sans-serif;
+  --code: "IBM Plex Mono", ui-monospace, monospace;
+  --t-xs: 12px;
+  --t-sm: 13px;
+  --t-md: 14px;
+  --t-lg: 16px;
+  --t-xl: 20px;
+  --t-2xl: 26px;
+
+  /* Space: multiples of 4 */
+  --gap: 12px;
+  --pad: 14px;
+  --radius: 2px;
+  --control: 30px;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+}
