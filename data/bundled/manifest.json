@@ -1,0 +1,16 @@
+{
+  "ecb_reference_rates.csv": {
+    "source": "Source: European Central Bank",
+    "url": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.zip",
+    "license": "Free use if reproduced accurately, the ECB is cited and modifications are stated",
+    "downloaded_at": "2026-12-24T13:41:56+00:00",
+    "sha256": "96f26abfe573c9a6f541d1873a672c66cfead27caad1e807b906dbf47771cf76"
+  },
+  "eia_energy_spot.csv": {
+    "source": "Source: U.S. Energy Information Administration",
+    "url": "https://www.eia.gov/dnav/pet/hist_xls/RWTCd.xls, https://www.eia.gov/dnav/pet/hist_xls/RBRTEd.xls, https://www.eia.gov/dnav/ng/hist_xls/RNGWHHDd.xls",
+    "license": "US government work, public domain; acknowledgement requested",
+    "downloaded_at": "2026-12-24T13:41:56+00:00",
+    "sha256": "e0b20f673a3e02d65273861e1f9a0dc3565944edcf77544a7e0b8046125527d5"
+  }
+}
