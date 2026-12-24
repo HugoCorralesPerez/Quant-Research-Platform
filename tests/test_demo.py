@@ -13,6 +13,8 @@ from qrp.experiments.runs import RUNS
 from qrp.research.study import run_study
 from qrp.services import Services
 
+pytestmark = pytest.mark.integration
+
 
 @pytest.fixture(scope="module")
 def services(tmp_path_factory: pytest.TempPathFactory) -> Services:
