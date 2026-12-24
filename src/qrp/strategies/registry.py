@@ -54,6 +54,11 @@ def library_params(ref: StrategyRef) -> dict[str, Any]:
     return params
 
 
+def effective_params(ref: StrategyRef) -> dict[str, Any]:
+    """The values that a run uses, including the defaults that the settings leave out."""
+    return library_params(ref) if ref.kind == "library" else dict(ref.params)
+
+
 def strategy_warmup(ref: StrategyRef) -> int:
     """Bars before the strategy can have an opinion."""
     if ref.kind == "library":

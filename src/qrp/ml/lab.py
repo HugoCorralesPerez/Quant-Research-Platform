@@ -404,12 +404,11 @@ def run_ml(catalog: Catalog, cfg: MLConfig) -> dict[str, Any]:
         _losses(cfg.task, target, predictions[reference_name]),
         cfg.horizon,
     )
-    beats = bool(
-        dm["p_value"] is not None
-        and dm["statistic"] is not None
-        and dm["statistic"] < 0
-        and dm["p_value"] < 0.05
-    )
+    statistic, p_value = dm["statistic"], dm["p_value"]
+    verdict = "unclear"
+    if statistic is not None and p_value is not None and p_value < 0.05:
+        # A negative statistic means a smaller loss than the baseline.
+        verdict = "better" if statistic < 0 else "worse"
     test_index = pd.DatetimeIndex(x.index[plan.test])
     result: dict[str, Any] = {
         "symbol": bars.symbol,
@@ -439,7 +438,7 @@ def run_ml(catalog: Catalog, cfg: MLConfig) -> dict[str, Any]:
         "selected": selected,
         "reference": reference_name,
         "test": test_scores,
-        "significance": {**dm, "beats_reference": beats},
+        "significance": {**dm, "beats_reference": verdict == "better", "verdict": verdict},
         "importance": sorted(
             (
                 {"feature": f, "mean": float(m), "std": float(s)}
@@ -463,7 +462,7 @@ def run_ml(catalog: Catalog, cfg: MLConfig) -> dict[str, Any]:
         "trading": None,
         "warnings": list(market.warnings),
         "assumptions": [
-            f"{selected.replace('_', ' ')} was chosen on validation data. Only its test score is an unbiased estimate; the other test scores are shown for context.",
+            f"{selected.replace('_', ' ').capitalize()} was chosen on validation data. Only its test score is an unbiased estimate; the other test scores are shown for context.",
             f"{cfg.horizon + cfg.embargo} rows are dropped before each evaluation window because their labels overlap it.",
             "Accuracy is not profitability: it ignores the size of the moves, costs and risk.",
         ],

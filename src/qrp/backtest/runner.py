@@ -325,7 +325,7 @@ def run_backtest(
     bench, label = run_benchmark(market, config, panel.index, start)
     if engine.ambiguous_bars:
         warnings.append(
-            f"{engine.ambiguous_bars} bars touched both the stop and the target. "
+            f"Bars that touched both the stop and the target: {engine.ambiguous_bars}. "
             f"The {config.risk.intrabar_policy} policy decided which came first."
         )
     if engine.ruined:
@@ -336,7 +336,7 @@ def run_backtest(
         )
     if engine.open_trades:
         warnings.append(
-            f"{len(engine.open_trades)} positions are still open. They count in the equity but not in the trade statistics."
+            f"Positions still open at the end: {len(engine.open_trades)}. They count in the equity but not in the trade statistics."
         )
     rf = config.risk_free_rate
     metrics = measure(engine, panel.index, panel.ppy, rf, bench.equity)

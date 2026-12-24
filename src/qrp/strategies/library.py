@@ -13,7 +13,7 @@ from qrp.indicators.registry import Param
 from qrp.strategies.base import Strategy, hold_between
 
 P = dict[str, Any]
-_SHORT = Param("allow_short", 0, 0, 1, description="1 also takes short positions")
+_SHORT = Param("allow_short", 0, 0, 1, description="Also take short positions")
 
 
 def _combine(long: pd.Series, short: pd.Series, allow_short: int) -> pd.Series:
@@ -158,7 +158,9 @@ STRATEGIES: dict[str, Strategy] = {
             [
                 Param("fast", 50, 1, 500, description="Fast window"),
                 Param("slow", 200, 2, 1000, description="Slow window"),
-                Param("use_ema", 0, 0, 1, description="1 uses exponential averages"),
+                Param(
+                    "use_ema", 0, 0, 1, description="Exponential averages instead of simple ones"
+                ),
                 _SHORT,
             ],
             lambda p: (

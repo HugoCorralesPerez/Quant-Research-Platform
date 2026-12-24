@@ -171,7 +171,7 @@ def result_blocks(
             series=[
                 Series(result["strategy"], s["equity"]),
                 Series(label, s["benchmark"], "benchmark"),
-                Series("Before costs", s["gross_equity"], "muted", dashed=True),
+                Series("Before costs", s["gross_equity"], "accent2", dashed=True),
             ],
             note="“Before costs” adds back the commissions and slippage paid. It is not a separate simulation.",
         ),
@@ -705,7 +705,11 @@ def _ml(r: _RESULT, prefix: str) -> list[Block]:
     names = list(r["validation"])
     keys = list(r["test"][r["selected"]])
     sig = r["significance"]
-    verdict = "beats" if sig["beats_reference"] else "does not reliably beat"
+    verdict = {
+        "better": "beats",
+        "worse": "is worse than",
+        "unclear": "is not clearly better or worse than",
+    }[sig["verdict"]]
     p_value = "—" if sig["p_value"] is None else num(sig["p_value"], 3)
     blocks: list[Block] = [
         Text(

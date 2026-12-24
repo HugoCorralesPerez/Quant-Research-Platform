@@ -93,9 +93,9 @@ def _check_calendar(bars: Bars, issues: list[QualityIssue], stats: dict[str, Any
         if len(missing):
             severity: Severity = "warning" if ratio > tolerance else "info"
             text = (
-                f"{len(missing)} calendar days are missing"
+                f"Missing calendar days: {len(missing):,}"
                 if every_day
-                else f"{len(missing)} weekdays have no bar ({ratio:.1%}); exchange holidays explain up to about 4 %"
+                else f"Weekdays without a bar: {len(missing):,} ({ratio:.1%}); exchange holidays explain up to about 4 %"
             )
             issues.append(
                 QualityIssue("missing_sessions", severity, text, len(missing), _labels(missing))
@@ -124,7 +124,7 @@ def _check_calendar(bars: Bars, issues: list[QualityIssue], stats: dict[str, Any
                     QualityIssue(
                         "weekend_bars",
                         "warning",
-                        f"{len(weekend)} bars fall on a weekend for an asset that trades on weekdays",
+                        f"Bars on a weekend, for an asset that trades on weekdays: {len(weekend):,}",
                         len(weekend),
                         _labels(weekend),
                     )
@@ -141,7 +141,7 @@ def _check_calendar(bars: Bars, issues: list[QualityIssue], stats: dict[str, Any
                 QualityIssue(
                     "intraday_gaps",
                     "warning",
-                    f"{int(gap.sum())} gaps are longer than one {bars.frequency.value} bar",
+                    f"Gaps longer than one {bars.frequency.value} bar: {int(gap.sum()):,}",
                     int(gap.sum()),
                     _labels(idx[1:][gap]),
                 )
@@ -152,7 +152,7 @@ def _check_calendar(bars: Bars, issues: list[QualityIssue], stats: dict[str, Any
                 QualityIssue(
                     "frequency_mismatch",
                     "critical",
-                    f"{int(misaligned.sum())} bars are closer together than the declared {bars.frequency.value}",
+                    f"Bars closer together than the declared {bars.frequency.value}: {int(misaligned.sum()):,}",
                     int(misaligned.sum()),
                     _labels(idx[1:][misaligned]),
                 )
@@ -168,7 +168,7 @@ def _check_prices(bars: Bars, issues: list[QualityIssue], stats: dict[str, Any])
             QualityIssue(
                 "null_prices",
                 "critical",
-                f"{int(nulls.sum())} bars have a missing price",
+                f"Bars with a missing price: {int(nulls.sum()):,}",
                 int(nulls.sum()),
                 _labels(f.index[nulls]),
             )
@@ -190,7 +190,7 @@ def _check_prices(bars: Bars, issues: list[QualityIssue], stats: dict[str, Any])
             QualityIssue(
                 "non_positive_prices",
                 "critical",
-                f"{int(non_positive.sum())} bars have a price at or below zero; percentage returns are undefined there",
+                f"Bars with a price at or below zero, where percentage returns are undefined: {int(non_positive.sum()):,}",
                 int(non_positive.sum()),
                 _labels(f.index[non_positive]),
             )
@@ -206,7 +206,7 @@ def _check_prices(bars: Bars, issues: list[QualityIssue], stats: dict[str, Any])
                 QualityIssue(
                     "ohlc_inconsistent",
                     "critical" if share > 0.005 else "warning",
-                    f"{int(bad.sum())} bars have a high or low inside the open-close range",
+                    f"Bars with a high or low inside the open-close range: {int(bad.sum()):,}",
                     int(bad.sum()),
                     _labels(f.index[bad]),
                 )
@@ -223,7 +223,7 @@ def _check_prices(bars: Bars, issues: list[QualityIssue], stats: dict[str, Any])
                 QualityIssue(
                     "extreme_returns",
                     "warning",
-                    f"{int(jump.sum())} returns are more than 15 robust standard deviations from the median",
+                    f"Returns more than 15 robust standard deviations from the median: {int(jump.sum()):,}",
                     int(jump.sum()),
                     _labels(f.index[jump]),
                 )
@@ -279,7 +279,7 @@ def _check_volume(bars: Bars, issues: list[QualityIssue]) -> None:
             QualityIssue(
                 "negative_volume",
                 "critical",
-                f"{int(negative.sum())} bars have negative volume",
+                f"Bars with negative volume: {int(negative.sum()):,}",
                 int(negative.sum()),
                 _labels(v.index[negative]),
             )
@@ -290,7 +290,7 @@ def _check_volume(bars: Bars, issues: list[QualityIssue]) -> None:
             QualityIssue(
                 "zero_volume",
                 "warning",
-                f"{int(zero.sum())} bars ({zero.mean():.1%}) report zero volume",
+                f"Bars with zero volume: {int(zero.sum()):,} ({zero.mean():.1%})",
                 int(zero.sum()),
                 _labels(v.index[zero]),
             )
@@ -300,7 +300,7 @@ def _check_volume(bars: Bars, issues: list[QualityIssue]) -> None:
             QualityIssue(
                 "null_volume",
                 "warning",
-                f"{int(v.isna().sum())} bars have no volume",
+                f"Bars without volume: {int(v.isna().sum()):,}",
                 int(v.isna().sum()),
                 _labels(v.index[v.isna()]),
             )
@@ -314,7 +314,7 @@ def _check_volume(bars: Bars, issues: list[QualityIssue]) -> None:
             QualityIssue(
                 "volume_spikes",
                 "info",
-                f"{int(spike.sum())} bars have unusually high volume",
+                f"Bars with unusually high volume: {int(spike.sum()):,}",
                 int(spike.sum()),
                 _labels(v.index[spike]),
             )
@@ -380,7 +380,7 @@ def assess(bars: Bars, now: pd.Timestamp | None = None) -> QualityReport:
             QualityIssue(
                 "future_timestamps",
                 "critical",
-                f"{len(future)} bars are dated in the future",
+                f"Bars dated in the future: {len(future):,}",
                 len(future),
                 _labels(future),
             )
@@ -390,7 +390,7 @@ def assess(bars: Bars, now: pd.Timestamp | None = None) -> QualityReport:
             QualityIssue(
                 "short_history",
                 "warning",
-                f"only {len(f)} bars; statistics will be unreliable",
+                f"Too few bars for reliable statistics: {len(f):,}",
                 len(f),
             )
         )
@@ -430,7 +430,7 @@ def assess_import(raw: RawImport, repairs: Repairs, bars: Bars) -> QualityReport
             QualityIssue(
                 "unparseable_dates",
                 "critical" if share > 0.01 else "warning",
-                f"{repairs.dropped_bad_timestamps} rows were dropped because their date cannot be parsed",
+                f"Rows dropped because their date cannot be read: {repairs.dropped_bad_timestamps:,}",
                 repairs.dropped_bad_timestamps,
             )
         )
@@ -445,7 +445,7 @@ def assess_import(raw: RawImport, repairs: Repairs, bars: Bars) -> QualityReport
             QualityIssue(
                 "empty_rows",
                 "warning",
-                f"{repairs.dropped_empty_rows} rows without any price were dropped",
+                f"Rows dropped because they had no price: {repairs.dropped_empty_rows:,}",
                 repairs.dropped_empty_rows,
             )
         )
@@ -463,7 +463,7 @@ def assess_import(raw: RawImport, repairs: Repairs, bars: Bars) -> QualityReport
             QualityIssue(
                 "conflicting_duplicates",
                 "critical",
-                f"{repairs.conflicting_duplicates} timestamps appear with different prices; the last row was kept",
+                f"Repeated timestamps with different prices, of which the last was kept: {repairs.conflicting_duplicates:,}",
                 repairs.conflicting_duplicates,
             )
         )

@@ -20,6 +20,11 @@
   const tooltip = { backgroundColor: "#fff", borderColor: "#c8ccd0", borderWidth: 1, textStyle: { color: ink, fontFamily: font, fontSize: 13 }, extraCssText: "box-shadow:0 2px 10px rgba(0,0,0,.08);border-radius:2px", confine: true };
   const row = (c, value, name) => `<div style="display:flex;gap:8px;align-items:center"><span style="width:12px;height:2px;background:${c}"></span><b>${escape(value)}</b><span style="color:${ink2}">${escape(name)}</span></div>`;
 
+  // One label a year on long periods, instead of a crowd of months.
+  const timeLabel = (x) => {
+    const long = Date.parse(x[x.length - 1]) - Date.parse(x[0]) > 4 * 365 * 864e5;
+    return { year: "{yyyy}", month: long ? "" : "{MMM} {yyyy}", day: "{d} {MMM}", hour: "{HH}:{mm}", minute: "{HH}:{mm}" };
+  };
   const lines = (s) => {
     const shown = s.series.map((x) => x.name);
     const series = s.series.map((x) => ({
@@ -34,16 +39,16 @@
     }
     for (const [kind, name, rotate, c] of [["entry", "Entry", 0, color.positive], ["exit", "Exit", 180, color.negative]]) {
       const data = s.markers.filter((m) => m.kind === kind).map((m) => [m.x, m.y]);
-      if (data.length) { shown.push(name); series.push({ name, type: "scatter", symbol: "triangle", symbolRotate: rotate, symbolSize: 9, data, itemStyle: { color: c, borderColor: "#fff", borderWidth: 1 }, z: 6 }); }
+      if (data.length) { shown.push({ name, icon: "triangle" }); series.push({ name, type: "scatter", symbol: "triangle", symbolRotate: rotate, symbolSize: 9, data, itemStyle: { color: c, borderColor: "#fff", borderWidth: 1 }, z: 6 }); }
     }
     return {
       grid: { left: 62, right: 14, top: shown.length > 1 ? 34 : 10, bottom: s.time ? 58 : 34 },
-      legend: shown.length > 1 ? { data: shown, top: 0, left: 0, itemWidth: 16, itemHeight: 8, icon: "roundRect", textStyle: { ...axisText, color: ink } } : undefined,
+      legend: shown.length > 1 ? { data: shown, top: 0, left: 0, itemWidth: 14, itemHeight: 8, icon: "path://M0,3L14,3L14,5L0,5Z", textStyle: { ...axisText, color: ink } } : undefined,
       tooltip: { ...tooltip, trigger: "axis", axisPointer: { lineStyle: { color: "#9aa0a6" } }, formatter: (p) => {
         const head = s.time ? String(p[0].axisValueLabel).slice(0, 10) : p[0].axisValueLabel;
         return `<div style="color:${ink2}">${escape(head)}</div>` + p.map((i) => row(i.color, format(Array.isArray(i.value) ? i.value[1] : i.value, s.unit), i.seriesName)).join("");
       } },
-      xAxis: { type: s.time ? "time" : "category", data: s.time ? undefined : s.x, axisLabel: { ...axisText, hideOverlap: true }, axisLine: { lineStyle: { color: "#b9bec3" } }, axisTick: { show: false }, splitLine: { show: false } },
+      xAxis: { type: s.time ? "time" : "category", data: s.time ? undefined : s.x, axisLabel: { ...axisText, hideOverlap: true, ...(s.time ? { formatter: timeLabel(s.x) } : {}) }, axisLine: { lineStyle: { color: "#b9bec3" } }, axisTick: { show: false }, splitLine: { show: false } },
       yAxis: valueAxis(s.unit), series,
       dataZoom: s.time ? [{ type: "inside", zoomOnMouseWheel: "ctrl" }, { type: "slider", height: 16, bottom: 6, borderColor: "transparent", backgroundColor: "#f3f4f5", fillerColor: "rgba(28,30,33,.10)", showDataShadow: false, showDetail: false, handleSize: 14 }] : undefined,
     };

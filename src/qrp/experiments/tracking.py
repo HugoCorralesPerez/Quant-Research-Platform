@@ -17,6 +17,7 @@ from qrp.data.catalog import Catalog
 from qrp.db.models import Experiment
 from qrp.db.session import Database
 from qrp.experiments.runs import RUNS, canonical
+from qrp.strategies.registry import effective_params
 
 
 class ExperimentStore:
@@ -314,7 +315,7 @@ def summarise(kind: str, config: dict[str, Any]) -> dict[str, Any]:
         return {"start": config.get("start"), "end": config.get("end")}
     return {
         "strategy": bt.strategy.label if kind != "portfolio" else "Optimised portfolio",
-        "params": bt.strategy.params,
+        "params": effective_params(bt.strategy),
         "start": bt.start,
         "end": bt.end,
         "execution": bt.execution.value,

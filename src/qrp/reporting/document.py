@@ -125,5 +125,5 @@ def by_unit(value: float | None, unit: str) -> str:
     if unit == "count":
         return num(value, 0)
     if unit == "bars":
-        return num(value, 1)
+        return num(value, 0 if float(value).is_integer() else 1)
     return num(value, 2)
