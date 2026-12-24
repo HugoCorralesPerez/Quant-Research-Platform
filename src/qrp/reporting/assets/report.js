@@ -39,7 +39,7 @@
     }
     for (const [kind, name, rotate, c] of [["entry", "Entry", 0, color.positive], ["exit", "Exit", 180, color.negative]]) {
       const data = s.markers.filter((m) => m.kind === kind).map((m) => [m.x, m.y]);
-      if (data.length) { shown.push({ name, icon: "triangle" }); series.push({ name, type: "scatter", symbol: "triangle", symbolRotate: rotate, symbolSize: 9, data, itemStyle: { color: c, borderColor: "#fff", borderWidth: 1 }, z: 6 }); }
+      if (data.length) { shown.push({ name, icon: rotate ? "path://M0,0L10,0L5,9Z" : "triangle" }); series.push({ name, type: "scatter", symbol: "triangle", symbolRotate: rotate, symbolSize: 9, data, itemStyle: { color: c, borderColor: "#fff", borderWidth: 1 }, z: 6 }); }
     }
     return {
       grid: { left: 62, right: 14, top: shown.length > 1 ? 34 : 10, bottom: s.time ? 58 : 34 },

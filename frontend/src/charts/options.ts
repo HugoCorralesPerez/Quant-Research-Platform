@@ -146,6 +146,7 @@ function lineSeries(s: Series, x: (string | number)[], time: boolean, extra: obj
     ...extra,
   };
 }
+const DOWN_ICON = "path://M0,0L10,0L5,9Z";
 const LINE_ICON = "path://M0,3L14,3L14,5L0,5Z";
 const legend = (names: (string | { name: string; icon: string })[]) =>
   names.length > 1
@@ -210,7 +211,7 @@ export function buildOption(s: ChartSpec): EChartsCoreOption {
       ] as const) {
         const data = (s.markers ?? []).filter((m) => m.kind === kind).map((m) => [m.x, m.y]);
         if (!data.length) continue;
-        names.push({ name, icon: "triangle" });
+        names.push({ name, icon: rotate ? DOWN_ICON : "triangle" });
         series.push({
           name,
           type: "scatter",
@@ -463,7 +464,12 @@ export function buildOption(s: ChartSpec): EChartsCoreOption {
             );
           },
         },
-        xAxis: { ...categoryAxis(s.x, s.xLabel), nameGap: 26, boundaryGap: false },
+        xAxis: {
+          ...categoryAxis(s.x, s.xLabel),
+          axisLabel: { ...label, interval: Math.max(Math.floor(s.x.length / 8) - 1, 0) },
+          nameGap: 26,
+          boundaryGap: false,
+        },
         yAxis: valueAxis(unit),
         series: [
           ...band("p5", "p95", 0.14),
