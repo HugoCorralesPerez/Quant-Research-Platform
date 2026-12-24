@@ -43,6 +43,15 @@ def _value(metrics: _RESULT, key: str) -> float | None:
     return None if item is None else cast("float | None", item["value"])
 
 
+def objective_label(name: str) -> str:
+    return {
+        "sharpe": "Sharpe ratio",
+        "cagr": "CAGR",
+        "calmar": "Calmar ratio",
+        "total_return": "total return",
+    }[name]
+
+
 def params_text(params: dict[str, Any]) -> str:
     return (
         ", ".join(
@@ -111,9 +120,7 @@ def result_blocks(
         (
             DEFINITIONS[k].label,
             by_unit(_value(m, k), DEFINITIONS[k].unit),
-            f"{label}: {by_unit(_value(b, k), DEFINITIONS[k].unit)}"
-            if k != "total_trades"
-            else "closed trades",
+            f"{label}: {by_unit(_value(b, k), DEFINITIONS[k].unit)}" if k != "total_trades" else "",
         )
         for k in _KPIS
         if k in m
@@ -221,7 +228,7 @@ def result_blocks(
                 [
                     d["peak"][:10],
                     d["trough"][:10],
-                    (d["recovery"] or "not recovered")[:13],
+                    d["recovery"][:10] if d["recovery"] else "not recovered",
                     pct(d["depth"]),
                     d["bars"],
                 ]
@@ -284,7 +291,7 @@ def result_blocks(
     return blocks
 
 
-def _histogram(id_: str, title: str, h: _RESULT, unit: str) -> Chart:
+def _histogram(id_: str, title: str, h: _RESULT, unit: str, note: str = "") -> Chart:
     return Chart(
         id_,
         title,
@@ -293,6 +300,7 @@ def _histogram(id_: str, title: str, h: _RESULT, unit: str) -> Chart:
         series=[Series("Count", h["counts"])],
         unit=cast("Any", unit),
         height=230,
+        note=note,
     )
 
 
@@ -304,7 +312,7 @@ def _sweep_blocks(r: _RESULT, prefix: str) -> list[Block]:
         out.append(
             Chart(
                 f"{prefix}-map",
-                f"In-sample {r['objective']} by parameters",
+                f"In-sample {objective_label(r['objective'])} by parameters",
                 "heatmap",
                 x=[f"{v:g}" for v in h["x"]],
                 y=[f"{v:g}" for v in h["y"]],
@@ -386,9 +394,7 @@ def _holdout(r: _RESULT, prefix: str) -> list[Block]:
         [
             row(
                 f"Selected ({chosen}), in-sample",
-                lambda k: (
-                    best["trades" if k == "total_trades" else k] if k != "volatility" else None
-                ),
+                lambda k: best["trades" if k == "total_trades" else k],
             ),
             row(f"Selected ({chosen}), out-of-sample", lambda k: _value(oos["metrics"], k)),
             row("Declared parameters, in-sample", lambda k: _value(r["declared_in_sample"], k)),
@@ -415,8 +421,8 @@ def _holdout(r: _RESULT, prefix: str) -> list[Block]:
             "scatter",
             x=[p["in_sample"] for p in points],
             series=[Series("Parameter combination", [p["out_of_sample"] for p in points])],
-            x_label=f"In-sample {ins['objective']}",
-            y_label=f"Out-of-sample {ins['objective']}",
+            x_label=f"In-sample {objective_label(ins['objective'])}",
+            y_label=f"Out-of-sample {objective_label(ins['objective'])}",
             height=300,
             note=f"Rank correlation {num(corr)}. A value near zero or below means that in-sample ranking says little about what follows."
             if corr is not None
@@ -443,7 +449,7 @@ def _walk_forward(r: _RESULT, prefix: str) -> list[Block]:
         for f in r["folds"]
     ]
     summary = (
-        f"Average {obj}: {num(r['mean_in_sample'], 3)} in training and {num(r['mean_out_of_sample'], 3)} in the following test window. "
+        f"Average {objective_label(obj)}: {num(r['mean_in_sample'], 3)} in training and {num(r['mean_out_of_sample'], 3)} in the following test window. "
         f"{r['distinct_choices']} different parameter sets were chosen in {len(rows)} folds."
     )
     return [
@@ -818,7 +824,14 @@ def data_section(experiments: list[_RESULT], datasets: dict[int, _RESULT]) -> Se
 
 def config_table(e: _RESULT) -> Table:
     rows = [
-        [k.replace("_", " "), params_text(v) if isinstance(v, dict) else v]
+        [
+            k.replace("_", " "),
+            params_text(v)
+            if isinstance(v, dict)
+            else f"{v:,g}"
+            if isinstance(v, int | float)
+            else v,
+        ]
         for k, v in e["summary"].items()
         if v is not None
     ]

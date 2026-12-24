@@ -109,6 +109,7 @@ def quick_stats(run: EngineResult, ppy: float, rf: float) -> dict[str, float | N
         "total_return": total,
         "cagr": cagr,
         "sharpe": sharpe_ratio(r, ppy, rf),
+        "volatility": float(np.std(r, ddof=1) * np.sqrt(ppy)) if len(r) > 1 else None,
         "max_drawdown": mdd,
         "calmar": cagr / abs(mdd) if cagr is not None and mdd < 0 else None,
         "trades": float(len(run.trades)),

@@ -58,6 +58,7 @@ _STYLE: Any = {
     "axes.spines.top": False,
     "axes.spines.right": False,
     "axes.grid": True,
+    "axes.axisbelow": True,
     "grid.color": "#e3e5e7",
     "grid.linewidth": 0.5,
     "xtick.color": _INK2,
@@ -88,6 +89,7 @@ def draw_chart(chart: Chart, ax: Any) -> None:
         x: Any = [datetime.fromisoformat(t) for t in chart.x] if chart.time else chart.x
         for s in chart.series:
             y = _array(s.values)
+            front = 4 if s.role == "strategy" else 2 if s.role == "muted" else 3
             ax.plot(
                 x,
                 y,
@@ -95,6 +97,7 @@ def draw_chart(chart: Chart, ax: Any) -> None:
                 lw=0.8 if s.role in {"price", "muted"} else 1.3,
                 ls="--" if s.dashed else "-",
                 label=s.name,
+                zorder=front,
             )
             if s.area:
                 ax.fill_between(x, y, 0, color=_COLOR[s.role], alpha=0.1, lw=0)
