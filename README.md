@@ -77,7 +77,8 @@ library, because they are the part that has to be understood and reviewed.
 
 ## 6. Installation
 
-Requirements: [uv](https://docs.astral.sh/uv/) and Node.js 22 or later, on macOS or Linux. From the project folder:
+Requirements: [uv](https://docs.astral.sh/uv/) and Node.js 22 or later, on macOS or Linux (Linux has not
+been tested yet). From the project folder:
 
 ```bash
 uv sync

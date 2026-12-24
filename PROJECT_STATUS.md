@@ -31,7 +31,8 @@ Last updated: 24 December 2026. Version 0.1.0, not published.
 
 - **Linux.** Everything was developed and tested on macOS with Apple silicon. The workflow will be the first run
   on Linux. Small differences in the last decimals of optimisers and tree models are possible there.
-- **Bitstamp in the long term.** The connector worked when it was written. The service can change without notice.
+- **Bitstamp in the long term.** The connector downloaded daily and hourly BTC/USD bars on 24 December 2026. There is
+  no automated test against the service, which can change without notice.
 - **Browsers** other than those based on Chromium.
 - **Screen readers.** Keyboard, focus, contrast and labels were taken into account, without a test by a person who
   uses one.
